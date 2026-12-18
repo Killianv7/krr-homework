@@ -1,0 +1,64 @@
+@prefix allen: <https://example.org/ind/allen#> .
+@prefix ev: <https://example.org/ind/events#> .
+@prefix ex: <https://example.org/ind/example#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:badAction a ev:Action ;
+    ev:agent ex:cart1 ;
+    ev:hasTime ex:i-badAction ;
+    ev:occursAt ex:PottingStation ;
+    ev:realizes ex:apas-pick .
+
+ex:badMove a ev:MoveEvent ;
+    ev:agent ex:cart1 ;
+    ev:fromPlace ex:FillingStation ;
+    ev:hasTime ex:i-badMove ;
+    ev:realizes ex:cart1-move ;
+    ev:toPlace ex:StorageZone .
+
+ex:badPick a ev:PickEvent ;
+    ev:agent <https://ci.mines-stetienne.fr/kg/itmfactory/bosch-apas#this> ;
+    ev:hasTime ex:i-badPick ;
+    ev:object ex:crate1 ;
+    ev:occursAt ex:FillingStation ;
+    ev:realizes ex:apas-pick .
+
+ex:badPick2 a ev:PickEvent ;
+    ev:agent ex:agv2 ;
+    ev:hasTime ex:i-badPick2 ;
+    ev:object ex:screwdriver1 ;
+    ev:occursAt ex:StorageZone ;
+    ev:realizes ex:agv2-pick .
+
+ex:badRelease a ev:ReleaseEvent ;
+    ev:agent ex:agv2 ;
+    ev:hasTime ex:i-badRelease ;
+    ev:object ex:screwdriver1 ;
+    ev:occursAt ex:PottingStation ;
+    ev:realizes ex:agv2-release .
+
+ex:i-badInterval a time:ProperInterval ;
+    allen:end "2026-12-01T09:00:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T10:00:00+00:00"^^xsd:dateTime .
+
+ex:i-badAction a time:ProperInterval ;
+    allen:end "2026-12-01T09:41:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T09:40:00+00:00"^^xsd:dateTime .
+
+ex:i-badMove a time:ProperInterval ;
+    allen:end "2026-12-01T09:15:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T09:10:00+00:00"^^xsd:dateTime .
+
+ex:i-badPick a time:ProperInterval ;
+    allen:end "2026-12-01T09:01:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T09:00:00+00:00"^^xsd:dateTime .
+
+ex:i-badPick2 a time:ProperInterval ;
+    allen:end "2026-12-01T09:31:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T09:30:00+00:00"^^xsd:dateTime .
+
+ex:i-badRelease a time:ProperInterval ;
+    allen:end "2026-12-01T08:51:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:50:00+00:00"^^xsd:dateTime .
+

@@ -1,0 +1,24 @@
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix onto:  <https://ci.mines-stetienne.fr/kg/ontology#> .
+@prefix ssn:   <http://www.w3.org/ns/ssn/> .
+
+<https://ci.mines-stetienne.fr/kg/#productionLine>
+        a                  ssn:System ;
+        rdfs:comment       "This is the basic production line in Saint-Étienne for the summer school on AI for Industry 4.0, comprising a storage rack, a filling machine, a potting machine, and a packaging machine."@en ;
+        rdfs:label         "summer school production line"@en ;
+        ssn:hasSubSystem   <https://ci.mines-stetienne.fr/kg/itmfactory/bosch-apas#this> , <https://ci.mines-stetienne.fr/kg/itmfactory/xy10#this> , <https://ci.mines-stetienne.fr/kg/dairy-product-provider#this> , <https://ci.mines-stetienne.fr/kg/cup-provider#this> , <https://ci.mines-stetienne.fr/kg/itmfactory/dx10#this> , <https://ci.mines-stetienne.fr/kg/itmfactory/vl10#this> ;
+        onto:inputSystem   <https://ci.mines-stetienne.fr/kg/itmfactory/vl10#this> ;
+        onto:outputSystem  <https://ci.mines-stetienne.fr/kg/itmfactory/xy10#this> .
+
+<https://ci.mines-stetienne.fr/kg/#distributedProductionLine>
+        a                  ssn:System ;
+        rdfs:comment       "This is the production line that involves things from Switzerland for the summer school on AI for Industry 4.0."@en ;
+        rdfs:label         "distributed summer school production line"@en ;
+        ssn:hasSubSystem   <https://ci.mines-stetienne.fr/kg/cup-provider#this> , <https://ci.mines-stetienne.fr/kg/dairy-product-provider#this> , <https://ci.mines-stetienne.fr/kg/itmfactory/bosch-apas#this> , <https://ci.mines-stetienne.fr/kg/itmfactory/dx10#this> , <https://ci.mines-stetienne.fr/kg/itmfactory/xy10#this> , <https://ci.mines-stetienne.fr/kg/itmfactory/vl10#this> , <https://yggdrasil.interactions.ics.unisg.ch/environments/61/workspaces/102/artifacts/leubot1> ;
+        onto:inputSystem   <https://ci.mines-stetienne.fr/kg/itmfactory/vl10#this> ;
+        onto:outputSystem  <https://ci.mines-stetienne.fr/kg/itmfactory/xy10#this> .
+
+<https://ci.mines-stetienne.fr/kg/>
+        rdfs:comment  "This provides information about the industrial scenario for a production line that fills in, seals, and packages yoghurts. This file provides links to descriptions of the machines and environments that may be usable to complete the scenario."@en ;
+        rdfs:label    "RDF file with links to other relevant RDF files for the summer school"@en ;
+        rdfs:seeAlso  <https://docs.google.com/document/d/1o3e5T8SiQ6ZZHlIWVESTfnZQDnnFq_yZmbmMrYPo3rQ/edit> , <http://yggdrasil.interactions.ics.unisg.ch/environments/61/workspaces/102> , <https://ci.mines-stetienne.fr/kg/dairy-product-provider> , <https://ci.mines-stetienne.fr/kg/cup-provider> , <https://ci.mines-stetienne.fr/kg/ble-devices> , <https://ci.mines-stetienne.fr/kg/itmfactory/itm> .

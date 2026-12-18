@@ -1,0 +1,1203 @@
+Prefices
+{
+	rdf	:	http://www.w3.org/1999/02/22-rdf-syntax-ns#
+	rdfs	:	http://www.w3.org/2000/01/rdf-schema#
+	owl	:	http://www.w3.org/2002/07/owl#
+	time	:	http://www.w3.org/2006/time#
+	allen	:	https://example.org/ind/allen#
+	rcc	:	https://purl.org/region/rcc8/
+	pl	:	https://example.org/ind/places#
+	mont	:	http://purl.org/machine/ontology/
+	cap	:	http://purl.org/capability/ontology/
+	ev	:	https://example.org/ind/events#
+	it	:	https://example.org/ind/itineraries#
+}
+
+Axioms
+{
+}
+
+Rules
+{
+
+Id: rdfs5_subPropertyOf_transitive
+	p  <rdfs:subPropertyOf>  q
+	q  <rdfs:subPropertyOf>  r
+	-----------------------
+	p  <rdfs:subPropertyOf>  r
+
+Id: rdfs7_subPropertyOf
+	p  <rdfs:subPropertyOf>  q
+	x  p  y
+	-----------------------
+	x  q  y
+
+Id: rdfs9_subClassOf_type
+	c  <rdfs:subClassOf>  d
+	x  <rdf:type>  c
+	-----------------------
+	x  <rdf:type>  d
+
+Id: rdfs11_subClassOf_transitive
+	c  <rdfs:subClassOf>  d
+	d  <rdfs:subClassOf>  e
+	-----------------------
+	c  <rdfs:subClassOf>  e
+
+Id: owl_inverseOf_1
+	p  <owl:inverseOf>  q
+	x  p  y
+	-----------------------
+	y  q  x
+
+Id: owl_inverseOf_2
+	p  <owl:inverseOf>  q
+	x  q  y
+	-----------------------
+	y  p  x
+
+Id: owl_SymmetricProperty
+	p  <rdf:type>  <owl:SymmetricProperty>
+	x  p  y
+	-----------------------
+	y  p  x
+
+Id: owl_TransitiveProperty
+	p  <rdf:type>  <owl:TransitiveProperty>
+	x  p  y
+	y  p  z
+	-----------------------
+	x  p  z
+
+Id: allen_before_is_inverse_of_after
+	i  <time:intervalBefore>  j
+	-----------------------
+	j  <time:intervalAfter>  i
+
+Id: allen_after_is_inverse_of_before
+	i  <time:intervalAfter>  j
+	-----------------------
+	j  <time:intervalBefore>  i
+
+Id: allen_meets_is_inverse_of_metBy
+	i  <time:intervalMeets>  j
+	-----------------------
+	j  <time:intervalMetBy>  i
+
+Id: allen_metBy_is_inverse_of_meets
+	i  <time:intervalMetBy>  j
+	-----------------------
+	j  <time:intervalMeets>  i
+
+Id: allen_overlaps_is_inverse_of_overlappedBy
+	i  <time:intervalOverlaps>  j
+	-----------------------
+	j  <time:intervalOverlappedBy>  i
+
+Id: allen_overlappedBy_is_inverse_of_overlaps
+	i  <time:intervalOverlappedBy>  j
+	-----------------------
+	j  <time:intervalOverlaps>  i
+
+Id: allen_starts_is_inverse_of_startedBy
+	i  <time:intervalStarts>  j
+	-----------------------
+	j  <time:intervalStartedBy>  i
+
+Id: allen_startedBy_is_inverse_of_starts
+	i  <time:intervalStartedBy>  j
+	-----------------------
+	j  <time:intervalStarts>  i
+
+Id: allen_during_is_inverse_of_contains
+	i  <time:intervalDuring>  j
+	-----------------------
+	j  <time:intervalContains>  i
+
+Id: allen_contains_is_inverse_of_during
+	i  <time:intervalContains>  j
+	-----------------------
+	j  <time:intervalDuring>  i
+
+Id: allen_finishes_is_inverse_of_finishedBy
+	i  <time:intervalFinishes>  j
+	-----------------------
+	j  <time:intervalFinishedBy>  i
+
+Id: allen_finishedBy_is_inverse_of_finishes
+	i  <time:intervalFinishedBy>  j
+	-----------------------
+	j  <time:intervalFinishes>  i
+
+Id: allen_equals_symmetric
+	i  <time:intervalEquals>  j
+	-----------------------
+	j  <time:intervalEquals>  i
+
+Id: allen_before_then_before
+	i  <time:intervalBefore>  j
+	j  <time:intervalBefore>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_before_then_meets
+	i  <time:intervalBefore>  j
+	j  <time:intervalMeets>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_before_then_overlaps
+	i  <time:intervalBefore>  j
+	j  <time:intervalOverlaps>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_before_then_starts
+	i  <time:intervalBefore>  j
+	j  <time:intervalStarts>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_before_then_startedBy
+	i  <time:intervalBefore>  j
+	j  <time:intervalStartedBy>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_before_then_contains
+	i  <time:intervalBefore>  j
+	j  <time:intervalContains>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_before_then_finishedBy
+	i  <time:intervalBefore>  j
+	j  <time:intervalFinishedBy>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_before_then_equals
+	i  <time:intervalBefore>  j
+	j  <time:intervalEquals>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_after_then_after
+	i  <time:intervalAfter>  j
+	j  <time:intervalAfter>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_after_then_metBy
+	i  <time:intervalAfter>  j
+	j  <time:intervalMetBy>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_after_then_overlappedBy
+	i  <time:intervalAfter>  j
+	j  <time:intervalOverlappedBy>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_after_then_startedBy
+	i  <time:intervalAfter>  j
+	j  <time:intervalStartedBy>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_after_then_contains
+	i  <time:intervalAfter>  j
+	j  <time:intervalContains>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_after_then_finishes
+	i  <time:intervalAfter>  j
+	j  <time:intervalFinishes>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_after_then_finishedBy
+	i  <time:intervalAfter>  j
+	j  <time:intervalFinishedBy>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_after_then_equals
+	i  <time:intervalAfter>  j
+	j  <time:intervalEquals>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_meets_then_before
+	i  <time:intervalMeets>  j
+	j  <time:intervalBefore>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_meets_then_meets
+	i  <time:intervalMeets>  j
+	j  <time:intervalMeets>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_meets_then_overlaps
+	i  <time:intervalMeets>  j
+	j  <time:intervalOverlaps>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_meets_then_starts
+	i  <time:intervalMeets>  j
+	j  <time:intervalStarts>  k
+	-----------------------
+	i  <time:intervalMeets>  k
+
+Id: allen_meets_then_startedBy
+	i  <time:intervalMeets>  j
+	j  <time:intervalStartedBy>  k
+	-----------------------
+	i  <time:intervalMeets>  k
+
+Id: allen_meets_then_contains
+	i  <time:intervalMeets>  j
+	j  <time:intervalContains>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_meets_then_finishedBy
+	i  <time:intervalMeets>  j
+	j  <time:intervalFinishedBy>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_meets_then_equals
+	i  <time:intervalMeets>  j
+	j  <time:intervalEquals>  k
+	-----------------------
+	i  <time:intervalMeets>  k
+
+Id: allen_metBy_then_after
+	i  <time:intervalMetBy>  j
+	j  <time:intervalAfter>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_metBy_then_metBy
+	i  <time:intervalMetBy>  j
+	j  <time:intervalMetBy>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_metBy_then_overlappedBy
+	i  <time:intervalMetBy>  j
+	j  <time:intervalOverlappedBy>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_metBy_then_startedBy
+	i  <time:intervalMetBy>  j
+	j  <time:intervalStartedBy>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_metBy_then_contains
+	i  <time:intervalMetBy>  j
+	j  <time:intervalContains>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_metBy_then_finishes
+	i  <time:intervalMetBy>  j
+	j  <time:intervalFinishes>  k
+	-----------------------
+	i  <time:intervalMetBy>  k
+
+Id: allen_metBy_then_finishedBy
+	i  <time:intervalMetBy>  j
+	j  <time:intervalFinishedBy>  k
+	-----------------------
+	i  <time:intervalMetBy>  k
+
+Id: allen_metBy_then_equals
+	i  <time:intervalMetBy>  j
+	j  <time:intervalEquals>  k
+	-----------------------
+	i  <time:intervalMetBy>  k
+
+Id: allen_overlaps_then_before
+	i  <time:intervalOverlaps>  j
+	j  <time:intervalBefore>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_overlaps_then_meets
+	i  <time:intervalOverlaps>  j
+	j  <time:intervalMeets>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_overlaps_then_starts
+	i  <time:intervalOverlaps>  j
+	j  <time:intervalStarts>  k
+	-----------------------
+	i  <time:intervalOverlaps>  k
+
+Id: allen_overlaps_then_equals
+	i  <time:intervalOverlaps>  j
+	j  <time:intervalEquals>  k
+	-----------------------
+	i  <time:intervalOverlaps>  k
+
+Id: allen_overlappedBy_then_after
+	i  <time:intervalOverlappedBy>  j
+	j  <time:intervalAfter>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_overlappedBy_then_metBy
+	i  <time:intervalOverlappedBy>  j
+	j  <time:intervalMetBy>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_overlappedBy_then_finishes
+	i  <time:intervalOverlappedBy>  j
+	j  <time:intervalFinishes>  k
+	-----------------------
+	i  <time:intervalOverlappedBy>  k
+
+Id: allen_overlappedBy_then_equals
+	i  <time:intervalOverlappedBy>  j
+	j  <time:intervalEquals>  k
+	-----------------------
+	i  <time:intervalOverlappedBy>  k
+
+Id: allen_starts_then_before
+	i  <time:intervalStarts>  j
+	j  <time:intervalBefore>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_starts_then_after
+	i  <time:intervalStarts>  j
+	j  <time:intervalAfter>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_starts_then_meets
+	i  <time:intervalStarts>  j
+	j  <time:intervalMeets>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_starts_then_metBy
+	i  <time:intervalStarts>  j
+	j  <time:intervalMetBy>  k
+	-----------------------
+	i  <time:intervalMetBy>  k
+
+Id: allen_starts_then_starts
+	i  <time:intervalStarts>  j
+	j  <time:intervalStarts>  k
+	-----------------------
+	i  <time:intervalStarts>  k
+
+Id: allen_starts_then_during
+	i  <time:intervalStarts>  j
+	j  <time:intervalDuring>  k
+	-----------------------
+	i  <time:intervalDuring>  k
+
+Id: allen_starts_then_finishes
+	i  <time:intervalStarts>  j
+	j  <time:intervalFinishes>  k
+	-----------------------
+	i  <time:intervalDuring>  k
+
+Id: allen_starts_then_equals
+	i  <time:intervalStarts>  j
+	j  <time:intervalEquals>  k
+	-----------------------
+	i  <time:intervalStarts>  k
+
+Id: allen_startedBy_then_after
+	i  <time:intervalStartedBy>  j
+	j  <time:intervalAfter>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_startedBy_then_metBy
+	i  <time:intervalStartedBy>  j
+	j  <time:intervalMetBy>  k
+	-----------------------
+	i  <time:intervalMetBy>  k
+
+Id: allen_startedBy_then_overlappedBy
+	i  <time:intervalStartedBy>  j
+	j  <time:intervalOverlappedBy>  k
+	-----------------------
+	i  <time:intervalOverlappedBy>  k
+
+Id: allen_startedBy_then_startedBy
+	i  <time:intervalStartedBy>  j
+	j  <time:intervalStartedBy>  k
+	-----------------------
+	i  <time:intervalStartedBy>  k
+
+Id: allen_startedBy_then_contains
+	i  <time:intervalStartedBy>  j
+	j  <time:intervalContains>  k
+	-----------------------
+	i  <time:intervalContains>  k
+
+Id: allen_startedBy_then_finishes
+	i  <time:intervalStartedBy>  j
+	j  <time:intervalFinishes>  k
+	-----------------------
+	i  <time:intervalOverlappedBy>  k
+
+Id: allen_startedBy_then_finishedBy
+	i  <time:intervalStartedBy>  j
+	j  <time:intervalFinishedBy>  k
+	-----------------------
+	i  <time:intervalContains>  k
+
+Id: allen_startedBy_then_equals
+	i  <time:intervalStartedBy>  j
+	j  <time:intervalEquals>  k
+	-----------------------
+	i  <time:intervalStartedBy>  k
+
+Id: allen_during_then_before
+	i  <time:intervalDuring>  j
+	j  <time:intervalBefore>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_during_then_after
+	i  <time:intervalDuring>  j
+	j  <time:intervalAfter>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_during_then_meets
+	i  <time:intervalDuring>  j
+	j  <time:intervalMeets>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_during_then_metBy
+	i  <time:intervalDuring>  j
+	j  <time:intervalMetBy>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_during_then_starts
+	i  <time:intervalDuring>  j
+	j  <time:intervalStarts>  k
+	-----------------------
+	i  <time:intervalDuring>  k
+
+Id: allen_during_then_during
+	i  <time:intervalDuring>  j
+	j  <time:intervalDuring>  k
+	-----------------------
+	i  <time:intervalDuring>  k
+
+Id: allen_during_then_finishes
+	i  <time:intervalDuring>  j
+	j  <time:intervalFinishes>  k
+	-----------------------
+	i  <time:intervalDuring>  k
+
+Id: allen_during_then_equals
+	i  <time:intervalDuring>  j
+	j  <time:intervalEquals>  k
+	-----------------------
+	i  <time:intervalDuring>  k
+
+Id: allen_contains_then_startedBy
+	i  <time:intervalContains>  j
+	j  <time:intervalStartedBy>  k
+	-----------------------
+	i  <time:intervalContains>  k
+
+Id: allen_contains_then_contains
+	i  <time:intervalContains>  j
+	j  <time:intervalContains>  k
+	-----------------------
+	i  <time:intervalContains>  k
+
+Id: allen_contains_then_finishedBy
+	i  <time:intervalContains>  j
+	j  <time:intervalFinishedBy>  k
+	-----------------------
+	i  <time:intervalContains>  k
+
+Id: allen_contains_then_equals
+	i  <time:intervalContains>  j
+	j  <time:intervalEquals>  k
+	-----------------------
+	i  <time:intervalContains>  k
+
+Id: allen_finishes_then_before
+	i  <time:intervalFinishes>  j
+	j  <time:intervalBefore>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_finishes_then_after
+	i  <time:intervalFinishes>  j
+	j  <time:intervalAfter>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_finishes_then_meets
+	i  <time:intervalFinishes>  j
+	j  <time:intervalMeets>  k
+	-----------------------
+	i  <time:intervalMeets>  k
+
+Id: allen_finishes_then_metBy
+	i  <time:intervalFinishes>  j
+	j  <time:intervalMetBy>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_finishes_then_starts
+	i  <time:intervalFinishes>  j
+	j  <time:intervalStarts>  k
+	-----------------------
+	i  <time:intervalDuring>  k
+
+Id: allen_finishes_then_during
+	i  <time:intervalFinishes>  j
+	j  <time:intervalDuring>  k
+	-----------------------
+	i  <time:intervalDuring>  k
+
+Id: allen_finishes_then_finishes
+	i  <time:intervalFinishes>  j
+	j  <time:intervalFinishes>  k
+	-----------------------
+	i  <time:intervalFinishes>  k
+
+Id: allen_finishes_then_equals
+	i  <time:intervalFinishes>  j
+	j  <time:intervalEquals>  k
+	-----------------------
+	i  <time:intervalFinishes>  k
+
+Id: allen_finishedBy_then_before
+	i  <time:intervalFinishedBy>  j
+	j  <time:intervalBefore>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_finishedBy_then_meets
+	i  <time:intervalFinishedBy>  j
+	j  <time:intervalMeets>  k
+	-----------------------
+	i  <time:intervalMeets>  k
+
+Id: allen_finishedBy_then_overlaps
+	i  <time:intervalFinishedBy>  j
+	j  <time:intervalOverlaps>  k
+	-----------------------
+	i  <time:intervalOverlaps>  k
+
+Id: allen_finishedBy_then_starts
+	i  <time:intervalFinishedBy>  j
+	j  <time:intervalStarts>  k
+	-----------------------
+	i  <time:intervalOverlaps>  k
+
+Id: allen_finishedBy_then_startedBy
+	i  <time:intervalFinishedBy>  j
+	j  <time:intervalStartedBy>  k
+	-----------------------
+	i  <time:intervalContains>  k
+
+Id: allen_finishedBy_then_contains
+	i  <time:intervalFinishedBy>  j
+	j  <time:intervalContains>  k
+	-----------------------
+	i  <time:intervalContains>  k
+
+Id: allen_finishedBy_then_finishedBy
+	i  <time:intervalFinishedBy>  j
+	j  <time:intervalFinishedBy>  k
+	-----------------------
+	i  <time:intervalFinishedBy>  k
+
+Id: allen_finishedBy_then_equals
+	i  <time:intervalFinishedBy>  j
+	j  <time:intervalEquals>  k
+	-----------------------
+	i  <time:intervalFinishedBy>  k
+
+Id: allen_equals_then_before
+	i  <time:intervalEquals>  j
+	j  <time:intervalBefore>  k
+	-----------------------
+	i  <time:intervalBefore>  k
+
+Id: allen_equals_then_after
+	i  <time:intervalEquals>  j
+	j  <time:intervalAfter>  k
+	-----------------------
+	i  <time:intervalAfter>  k
+
+Id: allen_equals_then_meets
+	i  <time:intervalEquals>  j
+	j  <time:intervalMeets>  k
+	-----------------------
+	i  <time:intervalMeets>  k
+
+Id: allen_equals_then_metBy
+	i  <time:intervalEquals>  j
+	j  <time:intervalMetBy>  k
+	-----------------------
+	i  <time:intervalMetBy>  k
+
+Id: allen_equals_then_overlaps
+	i  <time:intervalEquals>  j
+	j  <time:intervalOverlaps>  k
+	-----------------------
+	i  <time:intervalOverlaps>  k
+
+Id: allen_equals_then_overlappedBy
+	i  <time:intervalEquals>  j
+	j  <time:intervalOverlappedBy>  k
+	-----------------------
+	i  <time:intervalOverlappedBy>  k
+
+Id: allen_equals_then_starts
+	i  <time:intervalEquals>  j
+	j  <time:intervalStarts>  k
+	-----------------------
+	i  <time:intervalStarts>  k
+
+Id: allen_equals_then_startedBy
+	i  <time:intervalEquals>  j
+	j  <time:intervalStartedBy>  k
+	-----------------------
+	i  <time:intervalStartedBy>  k
+
+Id: allen_equals_then_during
+	i  <time:intervalEquals>  j
+	j  <time:intervalDuring>  k
+	-----------------------
+	i  <time:intervalDuring>  k
+
+Id: allen_equals_then_contains
+	i  <time:intervalEquals>  j
+	j  <time:intervalContains>  k
+	-----------------------
+	i  <time:intervalContains>  k
+
+Id: allen_equals_then_finishes
+	i  <time:intervalEquals>  j
+	j  <time:intervalFinishes>  k
+	-----------------------
+	i  <time:intervalFinishes>  k
+
+Id: allen_equals_then_finishedBy
+	i  <time:intervalEquals>  j
+	j  <time:intervalFinishedBy>  k
+	-----------------------
+	i  <time:intervalFinishedBy>  k
+
+Id: allen_equals_then_equals
+	i  <time:intervalEquals>  j
+	j  <time:intervalEquals>  k
+	-----------------------
+	i  <time:intervalEquals>  k
+
+Id: allen_during_is_inside
+	i  <time:intervalDuring>  j
+	-----------------------
+	i  <allen:inside>  j
+
+Id: allen_starts_is_inside
+	i  <time:intervalStarts>  j
+	-----------------------
+	i  <allen:inside>  j
+
+Id: allen_finishes_is_inside
+	i  <time:intervalFinishes>  j
+	-----------------------
+	i  <allen:inside>  j
+
+Id: allen_equals_is_inside
+	i  <time:intervalEquals>  j
+	-----------------------
+	i  <allen:inside>  j
+
+Id: allen_overlaps_intersects
+	i  <time:intervalOverlaps>  j
+	-----------------------
+	i  <allen:intersects>  j
+
+Id: allen_overlappedBy_intersects
+	i  <time:intervalOverlappedBy>  j
+	-----------------------
+	i  <allen:intersects>  j
+
+Id: allen_starts_intersects
+	i  <time:intervalStarts>  j
+	-----------------------
+	i  <allen:intersects>  j
+
+Id: allen_startedBy_intersects
+	i  <time:intervalStartedBy>  j
+	-----------------------
+	i  <allen:intersects>  j
+
+Id: allen_during_intersects
+	i  <time:intervalDuring>  j
+	-----------------------
+	i  <allen:intersects>  j
+
+Id: allen_contains_intersects
+	i  <time:intervalContains>  j
+	-----------------------
+	i  <allen:intersects>  j
+
+Id: allen_finishes_intersects
+	i  <time:intervalFinishes>  j
+	-----------------------
+	i  <allen:intersects>  j
+
+Id: allen_finishedBy_intersects
+	i  <time:intervalFinishedBy>  j
+	-----------------------
+	i  <allen:intersects>  j
+
+Id: allen_equals_intersects
+	i  <time:intervalEquals>  j
+	-----------------------
+	i  <allen:intersects>  j
+
+Id: rcc_tpp_inverse
+	x  <rcc:tpp>  y
+	-----------------------
+	y  <rcc:tppi>  x
+
+Id: rcc_tppi_inverse
+	x  <rcc:tppi>  y
+	-----------------------
+	y  <rcc:tpp>  x
+
+Id: rcc_ntpp_inverse
+	x  <rcc:ntpp>  y
+	-----------------------
+	y  <rcc:ntppi>  x
+
+Id: rcc_ntppi_inverse
+	x  <rcc:ntppi>  y
+	-----------------------
+	y  <rcc:ntpp>  x
+
+Id: rcc_dc_symmetric
+	x  <rcc:dc>  y
+	-----------------------
+	y  <rcc:dc>  x
+
+Id: rcc_ec_symmetric
+	x  <rcc:ec>  y
+	-----------------------
+	y  <rcc:ec>  x
+
+Id: rcc_po_symmetric
+	x  <rcc:po>  y
+	-----------------------
+	y  <rcc:po>  x
+
+Id: rcc_eq_symmetric
+	x  <rcc:eq>  y
+	-----------------------
+	y  <rcc:eq>  x
+
+Id: rcc_ntpp_transitive
+	x  <rcc:ntpp>  y
+	y  <rcc:ntpp>  z
+	-----------------------
+	x  <rcc:ntpp>  z
+
+Id: rcc_ntppi_transitive
+	x  <rcc:ntppi>  y
+	y  <rcc:ntppi>  z
+	-----------------------
+	x  <rcc:ntppi>  z
+
+Id: rcc_eq_transitive
+	x  <rcc:eq>  y
+	y  <rcc:eq>  z
+	-----------------------
+	x  <rcc:eq>  z
+
+Id: rcc_dc_then_eq
+	x  <rcc:dc>  y
+	y  <rcc:eq>  z
+	-----------------------
+	x  <rcc:dc>  z
+
+Id: rcc_dc_then_ntppi
+	x  <rcc:dc>  y
+	y  <rcc:ntppi>  z
+	-----------------------
+	x  <rcc:dc>  z
+
+Id: rcc_dc_then_tppi
+	x  <rcc:dc>  y
+	y  <rcc:tppi>  z
+	-----------------------
+	x  <rcc:dc>  z
+
+Id: rcc_ec_then_eq
+	x  <rcc:ec>  y
+	y  <rcc:eq>  z
+	-----------------------
+	x  <rcc:ec>  z
+
+Id: rcc_ec_then_ntppi
+	x  <rcc:ec>  y
+	y  <rcc:ntppi>  z
+	-----------------------
+	x  <rcc:dc>  z
+
+Id: rcc_eq_then_dc
+	x  <rcc:eq>  y
+	y  <rcc:dc>  z
+	-----------------------
+	x  <rcc:dc>  z
+
+Id: rcc_eq_then_ec
+	x  <rcc:eq>  y
+	y  <rcc:ec>  z
+	-----------------------
+	x  <rcc:ec>  z
+
+Id: rcc_eq_then_ntpp
+	x  <rcc:eq>  y
+	y  <rcc:ntpp>  z
+	-----------------------
+	x  <rcc:ntpp>  z
+
+Id: rcc_eq_then_ntppi
+	x  <rcc:eq>  y
+	y  <rcc:ntppi>  z
+	-----------------------
+	x  <rcc:ntppi>  z
+
+Id: rcc_eq_then_po
+	x  <rcc:eq>  y
+	y  <rcc:po>  z
+	-----------------------
+	x  <rcc:po>  z
+
+Id: rcc_eq_then_tpp
+	x  <rcc:eq>  y
+	y  <rcc:tpp>  z
+	-----------------------
+	x  <rcc:tpp>  z
+
+Id: rcc_eq_then_tppi
+	x  <rcc:eq>  y
+	y  <rcc:tppi>  z
+	-----------------------
+	x  <rcc:tppi>  z
+
+Id: rcc_ntpp_then_dc
+	x  <rcc:ntpp>  y
+	y  <rcc:dc>  z
+	-----------------------
+	x  <rcc:dc>  z
+
+Id: rcc_ntpp_then_ec
+	x  <rcc:ntpp>  y
+	y  <rcc:ec>  z
+	-----------------------
+	x  <rcc:dc>  z
+
+Id: rcc_ntpp_then_eq
+	x  <rcc:ntpp>  y
+	y  <rcc:eq>  z
+	-----------------------
+	x  <rcc:ntpp>  z
+
+Id: rcc_ntpp_then_tpp
+	x  <rcc:ntpp>  y
+	y  <rcc:tpp>  z
+	-----------------------
+	x  <rcc:ntpp>  z
+
+Id: rcc_ntppi_then_eq
+	x  <rcc:ntppi>  y
+	y  <rcc:eq>  z
+	-----------------------
+	x  <rcc:ntppi>  z
+
+Id: rcc_ntppi_then_tppi
+	x  <rcc:ntppi>  y
+	y  <rcc:tppi>  z
+	-----------------------
+	x  <rcc:ntppi>  z
+
+Id: rcc_po_then_eq
+	x  <rcc:po>  y
+	y  <rcc:eq>  z
+	-----------------------
+	x  <rcc:po>  z
+
+Id: rcc_tpp_then_dc
+	x  <rcc:tpp>  y
+	y  <rcc:dc>  z
+	-----------------------
+	x  <rcc:dc>  z
+
+Id: rcc_tpp_then_eq
+	x  <rcc:tpp>  y
+	y  <rcc:eq>  z
+	-----------------------
+	x  <rcc:tpp>  z
+
+Id: rcc_tpp_then_ntpp
+	x  <rcc:tpp>  y
+	y  <rcc:ntpp>  z
+	-----------------------
+	x  <rcc:ntpp>  z
+
+Id: rcc_tppi_then_eq
+	x  <rcc:tppi>  y
+	y  <rcc:eq>  z
+	-----------------------
+	x  <rcc:tppi>  z
+
+Id: rcc_tppi_then_ntppi
+	x  <rcc:tppi>  y
+	y  <rcc:ntppi>  z
+	-----------------------
+	x  <rcc:ntppi>  z
+
+Id: place_tpp_is_subPartOf
+	x  <rcc:tpp>  y
+	-----------------------
+	x  <pl:subPartOf>  y
+
+Id: place_ntpp_is_subPartOf
+	x  <rcc:ntpp>  y
+	-----------------------
+	x  <pl:subPartOf>  y
+
+Id: place_subPartOf_transitive
+	x  <pl:subPartOf>  y
+	y  <pl:subPartOf>  z
+	-----------------------
+	x  <pl:subPartOf>  z
+
+Id: place_part_of_disconnected_is_disconnected
+	x  <pl:subPartOf>  y
+	y  <rcc:dc>  z
+	-----------------------
+	x  <rcc:dc>  z
+
+Id: place_po_interiorOverlaps
+	x  <rcc:po>  y
+	-----------------------
+	x  <pl:interiorOverlaps>  y
+
+Id: place_eq_interiorOverlaps
+	x  <rcc:eq>  y
+	-----------------------
+	x  <pl:interiorOverlaps>  y
+
+Id: place_tpp_interiorOverlaps
+	x  <rcc:tpp>  y
+	-----------------------
+	x  <pl:interiorOverlaps>  y
+
+Id: place_tppi_interiorOverlaps
+	x  <rcc:tppi>  y
+	-----------------------
+	x  <pl:interiorOverlaps>  y
+
+Id: place_ntpp_interiorOverlaps
+	x  <rcc:ntpp>  y
+	-----------------------
+	x  <pl:interiorOverlaps>  y
+
+Id: place_ntppi_interiorOverlaps
+	x  <rcc:ntppi>  y
+	-----------------------
+	x  <pl:interiorOverlaps>  y
+
+Id: place_interiorOverlaps_sharesSpace
+	x  <pl:interiorOverlaps>  y
+	-----------------------
+	x  <pl:sharesSpace>  y
+
+Id: place_sharesSpace_symmetric
+	x  <pl:sharesSpace>  y
+	-----------------------
+	y  <pl:sharesSpace>  x
+
+Id: place_sharesSpace_reflexive
+	x  <rdf:type>  <pl:Place>
+	-----------------------
+	x  <pl:sharesSpace>  x
+
+Id: machine_output_area_is_connection_point
+	m  <mont:hasOutputArea>  o
+	-----------------------
+	m  <mont:hasConnectionPoint>  o
+
+Id: machine_input_area_is_connection_point
+	m  <mont:hasInputArea>  i
+	-----------------------
+	m  <mont:hasConnectionPoint>  i
+
+Id: machine_connection_gives_direct_downstream
+	c  <mont:fromPoint>  o
+	c  <mont:toPoint>  i
+	m1  <mont:hasOutputArea>  o
+	m2  <mont:hasInputArea>  i
+	-----------------------
+	m1  <mont:hasDirectDownstream>  m2
+
+Id: machine_downstream_connection_points_are_areas
+	m1  <mont:hasDirectDownstream>  m2
+	m1  <mont:hasConnectionPoint>  p1
+	m2  <mont:hasConnectionPoint>  p2
+	c  <mont:fromPoint>  p1
+	c  <mont:toPoint>  p2
+	[Constraint m1 != m2]
+	-----------------------
+	m1  <mont:hasOutputArea>  p1
+	m2  <mont:hasInputArea>  p2
+
+Id: machine_with_move_capability_is_mobile
+	m  <cap:hasCapacity>  c
+	c  <rdf:type>  <cap:MoveCapability>
+	-----------------------
+	m  <rdf:type>  <mont:MobileMachine>
+
+Id: event_precedes_before
+	e  <ev:hasTime>  i
+	i  <time:intervalBefore>  j
+	f  <ev:hasTime>  j
+	-----------------------
+	e  <ev:precedes>  f
+
+Id: event_precedes_meets
+	e  <ev:hasTime>  i
+	i  <time:intervalMeets>  j
+	f  <ev:hasTime>  j
+	-----------------------
+	e  <ev:precedes>  f
+
+Id: event_move_carries_held_object
+	m  <ev:agent>  r
+	m  <ev:hasTime>  im
+	h  <ev:holder>  r
+	h  <ev:heldThing>  x
+	h  <ev:hasTime>  ih
+	im  <allen:inside>  ih
+	-----------------------
+	m  <ev:carries>  x
+
+Id: event_release_makes_object_available
+	e  <rdf:type>  <ev:ReleaseEvent>
+	e  <ev:object>  x
+	-----------------------
+	e  <ev:makesAvailable>  x
+
+Id: event_robots_colocated
+	s1  <ev:locatedEntity>  r1
+	s1  <ev:atPlace>  p1
+	s1  <ev:hasTime>  i1
+	s2  <ev:locatedEntity>  r2
+	s2  <ev:atPlace>  p2
+	s2  <ev:hasTime>  i2
+	r1  <rdf:type>  <mont:Robot>
+	r2  <rdf:type>  <mont:Robot>
+	i1  <allen:intersects>  i2
+	p1  <pl:sharesSpace>  p2
+	[Constraint r1 != r2]
+	-----------------------
+	r1  <ev:coLocatedWith>  r2
+
+Id: itinerary_legs_overlap
+	l1  <rdf:type>  <it:Leg>
+	l1  <ev:agent>  a1
+	l1  <ev:hasTime>  i1
+	l2  <rdf:type>  <it:Leg>
+	l2  <ev:agent>  a2
+	l2  <ev:hasTime>  i2
+	l1  <it:usesPlace>  p1
+	l2  <it:usesPlace>  p2
+	i1  <allen:intersects>  i2
+	p1  <pl:sharesSpace>  p2
+	[Constraint a1 != a2]
+	[Constraint l1 != l2]
+	-----------------------
+	l1  <it:overlapsWith>  l2
+
+Id: itinerary_legs_cross_head_on
+	l1  <rdf:type>  <it:Leg>
+	l1  <ev:agent>  a1
+	l1  <ev:hasTime>  i1
+	l2  <rdf:type>  <it:Leg>
+	l2  <ev:agent>  a2
+	l2  <ev:hasTime>  i2
+	l1  <ev:fromPlace>  f1
+	l1  <ev:toPlace>  t1
+	l2  <ev:fromPlace>  f2
+	l2  <ev:toPlace>  t2
+	i1  <allen:intersects>  i2
+	f1  <pl:sharesSpace>  t2
+	t1  <pl:sharesSpace>  f2
+	[Constraint a1 != a2]
+	[Constraint l1 != l2]
+	-----------------------
+	l1  <it:crosses>  l2
+
+Id: itinerary_legs_cross_at_intermediate_place
+	l1  <rdf:type>  <it:Leg>
+	l1  <ev:agent>  a1
+	l1  <ev:hasTime>  i1
+	l2  <rdf:type>  <it:Leg>
+	l2  <ev:agent>  a2
+	l2  <ev:hasTime>  i2
+	l1  <it:via>  v1
+	l2  <it:via>  v2
+	i1  <allen:intersects>  i2
+	v1  <pl:sharesSpace>  v2
+	[Constraint a1 != a2]
+	[Constraint l1 != l2]
+	-----------------------
+	l1  <it:crosses>  l2
+
+Id: itinerary_crosses_is_overlap
+	l1  <it:crosses>  l2
+	-----------------------
+	l1  <it:overlapsWith>  l2
+
+Id: itinerary_overlapsWith_symmetric
+	l1  <it:overlapsWith>  l2
+	-----------------------
+	l2  <it:overlapsWith>  l1
+
+Id: itinerary_crosses_symmetric
+	l1  <it:crosses>  l2
+	-----------------------
+	l2  <it:crosses>  l1
+
+Id: itinerary_hasLeg_inverse
+	i  <it:hasLeg>  l
+	-----------------------
+	l  <it:partOfItinerary>  i
+}

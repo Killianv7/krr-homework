@@ -1,0 +1,6 @@
+# CQ5 What machines can do function F?
+PREFIX cap: <http://purl.org/capability/ontology/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?machine ?function WHERE {
+  VALUES ?F { cap:PickCapability }
+  ?machine cap:hasCapacity ?function . ?function a/rdfs:subClassOf* ?F .
+}

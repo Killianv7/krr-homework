@@ -1,0 +1,174 @@
+#
+# Prefixes
+#
+@prefix az: <https://w3id.org/people/az/> .
+@prefix cap: <http://purl.org/capability/ontology/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix mont: <http://purl.org/machine/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix s4syst: <https://saref.etsi.org/saref4syst/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix onto: <https://ci.mines-stetienne.fr/kg/ontology#> .
+
+#
+# Ontology definition and metadata
+#
+mont: a owl:Ontology;
+      owl:imports cap:, s4syst:;
+      rdfs:label "Mobile robot ontology"@en;
+      rdfs:comment "An ontology for mobile robots settings."@en;
+      dct:title "The mobile robot ontology"@en;
+      dct:created "2026-11-13T17:42:42+01:00"^^xsd:dateTime;
+      dct:creator az:me .
+
+#
+# Classes
+#
+mont:Machine a rdfs:Class, owl:Class;
+             rdfs:subClassOf s4syst:System;
+             rdfs:label "machine"@en;
+             rdfs:comment "Any kind of machines."@en .
+
+mont:Robot a rdfs:Class, owl:Class;
+           rdfs:subClassOf mont:Machine;
+           rdfs:label "robot"@en;
+           rdfs:comment "A machine that can automate a task that a human, or a group of humans, could do."@en .
+
+mont:RoboticArm a rdfs:Class, owl:Class;
+                rdfs:subClassOf mont:Robot;
+                rdfs:label "robotic arm"@en;
+                rdfs:comment "A robot that can take items, move them, and release them."@en .
+
+mont:MobileMachine a rdfs:Class, owl:Class;
+                   rdfs:subClassOf mont:Machine;
+                   rdfs:label "mobile machine"@en;
+                   rdfs:comment "A machine that can move from one place to another."@en .
+
+mont:StaticMachine a rdfs:Class, owl:Class;
+                   rdfs:subClassOf mont:Machine;
+                   rdfs:label "static machine"@en;
+                   rdfs:comment "A machine that cannot move to other places by itself."@en .
+
+mont:MobileRobot a rdfs:Class, owl:Class;
+                 rdfs:subClassOf mont:Robot, mont:MobileMachine;
+                 rdfs:label "mobile robot"@en;
+                 rdfs:comment "A robot that is also mobile, that is, able to move from one place to another."@en .
+
+mont:ProductionLine a rdfs:Class, owl:Class;
+                    rdfs:subClassOf mont:Machine;
+                    rdfs:label "production line"@en;
+                    rdfs:comment "A complex machine composed of multiple machines that connect one after the other to take input products and produce output products."@en . 
+
+#
+# Properties
+#
+
+mont:hasInputMachine a rdf:Property, owl:ObjectProperty;
+                     rdfs:domain mont:ProductionLine;
+                     rdfs:range mont:Machine;
+                     rdfs:label "has input machine"@en;
+                     rdfs:comment "A relation between a production line and the machine that starts the process (normally, the initial machine in the line, that takes the input product). Sometimes, other machines down the line may provide additional input products."@en .
+
+mont:hasOutputMachine a rdf:Property, owl:ObjectProperty;
+                      rdfs:domain mont:ProductionLine;
+                      rdfs:range mont:Machine;
+                      rdfs:label "has output machine"@en;
+                      rdfs:comment "A relation between a production line and the machine that ends the process to produce the final product."@en .
+
+
+
+#
+# Classes
+#
+mont:Artefact a owl:Class ;
+    rdfs:label "artefact"@en ;
+    rdfs:comment "A physical object that can be located somewhere and possibly picked by a robot."@en .
+
+mont:Tool a owl:Class ;
+    rdfs:label "tool"@en ;
+    rdfs:comment "An artefact used to perform an operation (gripper, screwdriver...)."@en ;
+    rdfs:subClassOf mont:Artefact .
+
+mont:ConnectionPoint a owl:Class ;
+    rdfs:label "connection point"@en ;
+    rdfs:comment "A slot, port, plug hole or area through which a machine can be connected to another system."@en ;
+    rdfs:subClassOf s4syst:ConnectionPoint .
+
+mont:InputArea a owl:Class ;
+    rdfs:label "input area"@en ;
+    rdfs:comment "The connection point where a machine receives products."@en ;
+    rdfs:subClassOf mont:ConnectionPoint ;
+    owl:disjointWith mont:OutputArea .
+
+mont:OutputArea a owl:Class ;
+    rdfs:label "output area"@en ;
+    rdfs:comment "The connection point where a machine delivers products."@en ;
+    rdfs:subClassOf mont:ConnectionPoint .
+
+mont:Connection a owl:Class ;
+    rdfs:label "connection"@en ;
+    rdfs:comment "Physical or logical link between two connection points (cable, clip, screw, wire...). Directed: from one point to another."@en ;
+    rdfs:subClassOf s4syst:Connection .
+
+mont:Machine rdfs:subClassOf mont:Artefact, ssn:System .
+mont:MobileMachine owl:disjointWith mont:StaticMachine .
+
+#
+# Connection points and connections
+#
+mont:hasConnectionPoint a owl:ObjectProperty ;
+    rdfs:label "has connection point"@en ;
+    rdfs:comment "A machine has this connection point."@en ;
+    rdfs:domain mont:Machine ;
+    rdfs:range mont:ConnectionPoint .
+
+mont:hasInputArea a owl:ObjectProperty ;
+    rdfs:label "has input area"@en ;
+    rdfs:comment "The input area of a machine; a connection point of that machine."@en ;
+    rdfs:domain mont:Machine ;
+    rdfs:range mont:InputArea ;
+    rdfs:subPropertyOf mont:hasConnectionPoint .
+
+mont:hasOutputArea a owl:ObjectProperty ;
+    rdfs:label "has output area"@en ;
+    rdfs:comment "The output area of a machine; a connection point of that machine."@en ;
+    rdfs:domain mont:Machine ;
+    rdfs:range mont:OutputArea ;
+    rdfs:subPropertyOf mont:hasConnectionPoint .
+
+mont:fromPoint a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "from point"@en ;
+    rdfs:comment "The origin end of a directed connection."@en ;
+    rdfs:domain mont:Connection ;
+    rdfs:range mont:ConnectionPoint .
+
+mont:toPoint a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "to point"@en ;
+    rdfs:comment "The destination end of a directed connection."@en ;
+    rdfs:domain mont:Connection ;
+    rdfs:range mont:ConnectionPoint .
+
+
+#
+# Production lines
+#
+mont:hasDirectDownstream a owl:ObjectProperty, owl:AsymmetricProperty, owl:IrreflexiveProperty ;
+    rdfs:label "has direct downstream machine"@en ;
+    rdfs:comment "The second machine directly follows the first in the line: a connection leads from the output area of the first to the input area of the second. Rules R1 and R2 keep this equivalent to the existence of such a connection."@en ;
+    rdfs:domain mont:Machine ;
+    rdfs:range mont:Machine .
+
+mont:hasInputMachine skos:closeMatch onto:inputSystem .
+onto:inputSystem rdfs:subPropertyOf mont:hasInputMachine .
+mont:hasOutputMachine skos:closeMatch onto:outputSystem .
+onto:outputSystem rdfs:subPropertyOf mont:hasOutputMachine .
+
+#
+# Axioms linking machines and functions
+#
+cap:hasCapacity rdfs:domain mont:Artefact .
+[ a owl:Restriction ; owl:onProperty cap:hasCapacity ; owl:someValuesFrom cap:MoveCapability ] rdfs:subClassOf mont:MobileMachine .

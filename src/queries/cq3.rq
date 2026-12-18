@@ -1,0 +1,7 @@
+# CQ3 What events happened before robot R moved to place P?
+PREFIX ev: <https://example.org/ind/events#> PREFIX ex: <https://example.org/ind/example#>
+SELECT DISTINCT ?event WHERE {
+  VALUES (?R ?P) { (ex:agv1 ex:FillingStation) }
+  ?move a ev:MoveEvent ; ev:agent ?R ; ev:toPlace ?P .
+  ?event a ev:Event ; ev:precedes ?move .          # derived: hasTime o (before | meets) o isTimeOf
+}

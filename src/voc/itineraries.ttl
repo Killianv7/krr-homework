@@ -1,0 +1,97 @@
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ssn:  <http://www.w3.org/ns/ssn/> .
+@prefix s4syst: <https://saref.etsi.org/saref4syst/> .
+@prefix cap:  <http://purl.org/capability/ontology/> .
+@prefix onto: <https://ci.mines-stetienne.fr/kg/ontology#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix allen: <https://example.org/ind/allen#> .
+@prefix rcc:  <https://purl.org/region/rcc8/> .
+@prefix pl:   <https://example.org/ind/places#> .
+@prefix mont: <http://purl.org/machine/ontology/> .
+@prefix ev:   <https://example.org/ind/events#> .
+@prefix it:   <https://example.org/ind/itineraries#> .
+
+<https://example.org/ind/itineraries> a owl:Ontology ;
+    rdfs:label "Itineraries ontology"@en ;
+    rdfs:comment "Itineraries made of legs, visited places and deductive detection of overlapping or crossing itineraries."@en ;
+    dct:title "Itineraries ontology"@en ;
+    dct:created "2026-12-13"^^xsd:date ;
+    dct:creator "Killian and Rishi" ;
+    owl:versionInfo "1.0";
+    owl:imports <https://example.org/ind/events> .
+
+#
+# Classes
+#
+it:Itinerary a owl:Class ;
+    rdfs:label "itinerary"@en ;
+    rdfs:comment "A composite move event: the ordered sequence of legs followed by a moving entity. The places it visits are given by its legs."@en ;
+    rdfs:subClassOf ev:MoveEvent .
+
+it:Leg a owl:Class ;
+    rdfs:label "leg"@en ;
+    rdfs:comment "One segment of an itinerary: a move from a place to a place during an interval, optionally passing through intermediate places (it:via)."@en ;
+    rdfs:subClassOf ev:MoveEvent ;
+    owl:disjointWith it:Itinerary .
+
+#
+# Structure
+#
+it:hasLeg a owl:ObjectProperty ;
+    rdfs:label "has leg"@en ;
+    rdfs:comment "The leg is a segment of the itinerary."@en ;
+    rdfs:domain it:Itinerary ;
+    rdfs:range it:Leg ;
+    owl:inverseOf it:partOfItinerary .
+
+it:partOfItinerary a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "part of itinerary"@en ;
+    rdfs:comment "Inverse of it:hasLeg: a leg belongs to one itinerary."@en ;
+    rdfs:domain it:Leg ;
+    rdfs:range it:Itinerary .
+
+it:legIndex a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "leg index"@en ;
+    rdfs:comment "Position of the leg in its itinerary, starting at 1."@en ;
+    rdfs:domain it:Leg ;
+    rdfs:range xsd:integer .
+
+it:via a owl:ObjectProperty ;
+    rdfs:label "via"@en ;
+    rdfs:comment "A place traversed between the start and destination of a leg."@en ;
+    rdfs:domain it:Leg ;
+    rdfs:range pl:Place .
+
+it:usesPlace a owl:ObjectProperty ;
+    rdfs:label "uses place"@en ;
+    rdfs:comment "A place used by a move: its start place, destination or a place traversed (super-property of ev:fromPlace, ev:toPlace and it:via)."@en ;
+    rdfs:domain ev:MoveEvent ;
+    rdfs:range pl:Place .
+
+ev:fromPlace rdfs:subPropertyOf it:usesPlace .
+ev:toPlace rdfs:subPropertyOf it:usesPlace .
+it:via rdfs:subPropertyOf it:usesPlace .
+
+
+#
+# Conflict detection 
+#
+it:overlapsWith a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "overlaps with"@en ;
+    rdfs:comment "Two legs of different agents that intersect in time and use the same place (or places with overlapping interiors) as start, destination or via. A collision risk."@en ;
+    rdfs:domain it:Leg ;
+    rdfs:range it:Leg .
+
+it:crosses a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "crosses"@en ;
+    rdfs:comment "Two legs of different agents that intersect in time and either swap their endpoints (head-on) or traverse overlapping intermediate places. Every crossing is an overlap."@en ;
+    rdfs:domain it:Leg ;
+    rdfs:range it:Leg ;
+    rdfs:subPropertyOf it:overlapsWith .
+
+

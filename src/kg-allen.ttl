@@ -1,0 +1,498 @@
+@prefix ex: <https://example.org/ind/example#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+
+ex:i-calibration time:intervalBefore ex:i-fillRun1,
+        ex:i-hold-agv1,
+        ex:i-inspection,
+        ex:i-leg1,
+        ex:i-leg2,
+        ex:i-leg3,
+        ex:i-leg4,
+        ex:i-ls-agv1-C,
+        ex:i-ls-agv1-F,
+        ex:i-ls-agv1-S,
+        ex:i-ls-agv2-C,
+        ex:i-ls-agv2-P,
+        ex:i-ls-agv2-S,
+        ex:i-ls-cart-P,
+        ex:i-ls-gripper1-Corridor-carried,
+        ex:i-ls-gripper1-FillingStation-carried,
+        ex:i-ls-gripper1-FillingStation-released,
+        ex:i-moveCart,
+        ex:i-pick1,
+        ex:i-pick2,
+        ex:i-pick3,
+        ex:i-release1,
+        ex:i-trip1,
+        ex:i-trip2 ;
+    time:intervalDuring ex:i-idle-dx10,
+        ex:i-ls-apas-F,
+        ex:i-ls-cart-S,
+        ex:i-ls-crate-F,
+        ex:i-ls-gripper-S,
+        ex:i-ls-screw-S .
+
+ex:i-pick1 time:intervalBefore ex:i-fillRun1,
+        ex:i-inspection,
+        ex:i-leg1,
+        ex:i-leg2,
+        ex:i-leg3,
+        ex:i-leg4,
+        ex:i-ls-agv1-C,
+        ex:i-ls-agv1-F,
+        ex:i-ls-agv2-P,
+        ex:i-ls-agv2-S,
+        ex:i-ls-cart-P,
+        ex:i-ls-gripper1-Corridor-carried,
+        ex:i-ls-gripper1-FillingStation-carried,
+        ex:i-ls-gripper1-FillingStation-released,
+        ex:i-moveCart,
+        ex:i-pick2,
+        ex:i-pick3,
+        ex:i-release1,
+        ex:i-trip1,
+        ex:i-trip2 ;
+    time:intervalDuring ex:i-idle-dx10,
+        ex:i-ls-agv1-S,
+        ex:i-ls-agv2-C,
+        ex:i-ls-apas-F,
+        ex:i-ls-cart-S,
+        ex:i-ls-crate-F,
+        ex:i-ls-gripper-S,
+        ex:i-ls-screw-S ;
+    time:intervalMeets ex:i-hold-agv1 .
+
+ex:i-ls-agv1-S time:intervalBefore ex:i-fillRun1,
+        ex:i-inspection,
+        ex:i-leg2,
+        ex:i-leg3,
+        ex:i-leg4,
+        ex:i-ls-agv1-C,
+        ex:i-ls-agv1-F,
+        ex:i-ls-agv2-P,
+        ex:i-ls-agv2-S,
+        ex:i-ls-cart-P,
+        ex:i-ls-gripper1-Corridor-carried,
+        ex:i-ls-gripper1-FillingStation-carried,
+        ex:i-ls-gripper1-FillingStation-released,
+        ex:i-moveCart,
+        ex:i-pick2,
+        ex:i-pick3,
+        ex:i-release1,
+        ex:i-trip2 ;
+    time:intervalDuring ex:i-idle-dx10,
+        ex:i-ls-agv2-C,
+        ex:i-ls-apas-F,
+        ex:i-ls-cart-S,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S ;
+    time:intervalFinishes ex:i-ls-gripper-S ;
+    time:intervalMeets ex:i-leg1,
+        ex:i-trip1 ;
+    time:intervalOverlaps ex:i-hold-agv1 .
+
+ex:i-ls-gripper-S time:intervalBefore ex:i-fillRun1,
+        ex:i-inspection,
+        ex:i-leg2,
+        ex:i-leg3,
+        ex:i-leg4,
+        ex:i-ls-agv1-C,
+        ex:i-ls-agv1-F,
+        ex:i-ls-agv2-P,
+        ex:i-ls-agv2-S,
+        ex:i-ls-cart-P,
+        ex:i-ls-gripper1-Corridor-carried,
+        ex:i-ls-gripper1-FillingStation-carried,
+        ex:i-ls-gripper1-FillingStation-released,
+        ex:i-moveCart,
+        ex:i-pick2,
+        ex:i-pick3,
+        ex:i-release1,
+        ex:i-trip2 ;
+    time:intervalDuring ex:i-idle-dx10,
+        ex:i-ls-apas-F ;
+    time:intervalMeets ex:i-leg1,
+        ex:i-trip1 ;
+    time:intervalOverlaps ex:i-hold-agv1,
+        ex:i-ls-agv2-C ;
+    time:intervalStarts ex:i-ls-cart-S,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S .
+
+ex:i-ls-agv2-C time:intervalBefore ex:i-fillRun1,
+        ex:i-inspection,
+        ex:i-leg2,
+        ex:i-leg4,
+        ex:i-ls-agv1-C,
+        ex:i-ls-agv1-F,
+        ex:i-ls-agv2-P,
+        ex:i-ls-agv2-S,
+        ex:i-ls-cart-P,
+        ex:i-ls-gripper1-Corridor-carried,
+        ex:i-ls-gripper1-FillingStation-carried,
+        ex:i-ls-gripper1-FillingStation-released,
+        ex:i-moveCart,
+        ex:i-pick2,
+        ex:i-pick3,
+        ex:i-release1 ;
+    time:intervalDuring ex:i-idle-dx10,
+        ex:i-ls-apas-F,
+        ex:i-ls-cart-S,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S ;
+    time:intervalMeets ex:i-leg3,
+        ex:i-trip2 ;
+    time:intervalOverlaps ex:i-hold-agv1,
+        ex:i-leg1,
+        ex:i-trip1 .
+
+ex:i-leg1 time:intervalBefore ex:i-fillRun1,
+        ex:i-inspection,
+        ex:i-leg2,
+        ex:i-leg4,
+        ex:i-ls-agv1-F,
+        ex:i-ls-agv2-P,
+        ex:i-ls-agv2-S,
+        ex:i-ls-cart-P,
+        ex:i-ls-gripper1-FillingStation-carried,
+        ex:i-ls-gripper1-FillingStation-released,
+        ex:i-moveCart,
+        ex:i-pick2,
+        ex:i-pick3,
+        ex:i-release1 ;
+    time:intervalDuring ex:i-hold-agv1,
+        ex:i-idle-dx10,
+        ex:i-ls-apas-F,
+        ex:i-ls-cart-S,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S ;
+    time:intervalMeets ex:i-ls-agv1-C,
+        ex:i-ls-gripper1-Corridor-carried ;
+    time:intervalOverlaps ex:i-leg3,
+        ex:i-trip2 ;
+    time:intervalStarts ex:i-trip1 .
+
+ex:i-ls-agv1-C time:intervalBefore ex:i-fillRun1,
+        ex:i-leg4,
+        ex:i-ls-agv1-F,
+        ex:i-ls-agv2-P,
+        ex:i-ls-cart-P,
+        ex:i-ls-gripper1-FillingStation-carried,
+        ex:i-ls-gripper1-FillingStation-released,
+        ex:i-moveCart,
+        ex:i-pick2,
+        ex:i-pick3,
+        ex:i-release1 ;
+    time:intervalDuring ex:i-hold-agv1,
+        ex:i-idle-dx10,
+        ex:i-ls-apas-F,
+        ex:i-ls-cart-S,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S,
+        ex:i-trip1,
+        ex:i-trip2 ;
+    time:intervalEquals ex:i-ls-gripper1-Corridor-carried ;
+    time:intervalFinishes ex:i-leg3 ;
+    time:intervalMeets ex:i-leg2,
+        ex:i-ls-agv2-S ;
+    time:intervalOverlaps ex:i-inspection .
+
+ex:i-ls-gripper1-Corridor-carried time:intervalBefore ex:i-fillRun1,
+        ex:i-leg4,
+        ex:i-ls-agv1-F,
+        ex:i-ls-agv2-P,
+        ex:i-ls-cart-P,
+        ex:i-ls-gripper1-FillingStation-carried,
+        ex:i-ls-gripper1-FillingStation-released,
+        ex:i-moveCart,
+        ex:i-pick2,
+        ex:i-pick3,
+        ex:i-release1 ;
+    time:intervalDuring ex:i-hold-agv1,
+        ex:i-idle-dx10,
+        ex:i-ls-apas-F,
+        ex:i-ls-cart-S,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S,
+        ex:i-trip1,
+        ex:i-trip2 ;
+    time:intervalFinishes ex:i-leg3 ;
+    time:intervalMeets ex:i-leg2,
+        ex:i-ls-agv2-S ;
+    time:intervalOverlaps ex:i-inspection .
+
+ex:i-leg3 time:intervalBefore ex:i-fillRun1,
+        ex:i-leg4,
+        ex:i-ls-agv1-F,
+        ex:i-ls-agv2-P,
+        ex:i-ls-cart-P,
+        ex:i-ls-gripper1-FillingStation-carried,
+        ex:i-ls-gripper1-FillingStation-released,
+        ex:i-moveCart,
+        ex:i-pick2,
+        ex:i-pick3,
+        ex:i-release1 ;
+    time:intervalDuring ex:i-hold-agv1,
+        ex:i-idle-dx10,
+        ex:i-ls-apas-F,
+        ex:i-ls-cart-S,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S,
+        ex:i-trip1 ;
+    time:intervalMeets ex:i-leg2,
+        ex:i-ls-agv2-S ;
+    time:intervalOverlaps ex:i-inspection ;
+    time:intervalStarts ex:i-trip2 .
+
+ex:i-inspection time:intervalBefore ex:i-fillRun1,
+        ex:i-leg4,
+        ex:i-ls-agv1-F,
+        ex:i-ls-agv2-P,
+        ex:i-ls-cart-P,
+        ex:i-ls-gripper1-FillingStation-carried,
+        ex:i-ls-gripper1-FillingStation-released,
+        ex:i-moveCart,
+        ex:i-pick2,
+        ex:i-pick3,
+        ex:i-release1 ;
+    time:intervalDuring ex:i-hold-agv1,
+        ex:i-idle-dx10,
+        ex:i-ls-apas-F,
+        ex:i-ls-cart-S,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S,
+        ex:i-trip1,
+        ex:i-trip2 ;
+    time:intervalOverlaps ex:i-leg2,
+        ex:i-ls-agv2-S .
+
+ex:i-ls-agv2-S time:intervalBefore ex:i-fillRun1,
+        ex:i-ls-agv1-F,
+        ex:i-ls-agv2-P,
+        ex:i-ls-cart-P,
+        ex:i-ls-gripper1-FillingStation-carried,
+        ex:i-ls-gripper1-FillingStation-released,
+        ex:i-moveCart,
+        ex:i-pick2,
+        ex:i-pick3,
+        ex:i-release1 ;
+    time:intervalDuring ex:i-hold-agv1,
+        ex:i-idle-dx10,
+        ex:i-ls-apas-F,
+        ex:i-ls-cart-S,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S,
+        ex:i-trip1,
+        ex:i-trip2 ;
+    time:intervalMeets ex:i-leg4 ;
+    time:intervalStarts ex:i-leg2 .
+
+ex:i-leg2 time:intervalBefore ex:i-fillRun1,
+        ex:i-ls-agv2-P,
+        ex:i-ls-cart-P,
+        ex:i-ls-gripper1-FillingStation-released,
+        ex:i-moveCart,
+        ex:i-pick2,
+        ex:i-pick3,
+        ex:i-release1 ;
+    time:intervalDuring ex:i-hold-agv1,
+        ex:i-idle-dx10,
+        ex:i-ls-apas-F,
+        ex:i-ls-cart-S,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S,
+        ex:i-trip2 ;
+    time:intervalFinishes ex:i-trip1 ;
+    time:intervalMeets ex:i-ls-agv1-F,
+        ex:i-ls-gripper1-FillingStation-carried ;
+    time:intervalOverlaps ex:i-leg4 .
+
+ex:i-trip1 time:intervalBefore ex:i-fillRun1,
+        ex:i-ls-agv2-P,
+        ex:i-ls-cart-P,
+        ex:i-ls-gripper1-FillingStation-released,
+        ex:i-moveCart,
+        ex:i-pick2,
+        ex:i-pick3,
+        ex:i-release1 ;
+    time:intervalDuring ex:i-hold-agv1,
+        ex:i-idle-dx10,
+        ex:i-ls-apas-F,
+        ex:i-ls-cart-S,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S ;
+    time:intervalMeets ex:i-ls-agv1-F,
+        ex:i-ls-gripper1-FillingStation-carried ;
+    time:intervalOverlaps ex:i-leg4,
+        ex:i-trip2 .
+
+ex:i-idle-dx10 time:intervalBefore ex:i-ls-agv2-P,
+        ex:i-ls-cart-P,
+        ex:i-ls-gripper1-FillingStation-released,
+        ex:i-moveCart,
+        ex:i-pick2,
+        ex:i-pick3,
+        ex:i-release1 ;
+    time:intervalMeets ex:i-fillRun1 ;
+    time:intervalOverlaps ex:i-hold-agv1,
+        ex:i-leg4,
+        ex:i-ls-agv1-F,
+        ex:i-ls-cart-S,
+        ex:i-ls-crate-F,
+        ex:i-ls-gripper1-FillingStation-carried,
+        ex:i-ls-screw-S,
+        ex:i-trip2 ;
+    time:intervalStarts ex:i-ls-apas-F .
+
+ex:i-leg4 time:intervalBefore ex:i-ls-cart-P,
+        ex:i-ls-gripper1-FillingStation-released,
+        ex:i-moveCart,
+        ex:i-pick2,
+        ex:i-pick3,
+        ex:i-release1 ;
+    time:intervalDuring ex:i-hold-agv1,
+        ex:i-ls-apas-F,
+        ex:i-ls-cart-S,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S ;
+    time:intervalFinishes ex:i-trip2 ;
+    time:intervalMeets ex:i-ls-agv2-P ;
+    time:intervalOverlaps ex:i-fillRun1,
+        ex:i-ls-agv1-F,
+        ex:i-ls-gripper1-FillingStation-carried .
+
+ex:i-trip2 time:intervalBefore ex:i-ls-cart-P,
+        ex:i-ls-gripper1-FillingStation-released,
+        ex:i-moveCart,
+        ex:i-pick2,
+        ex:i-pick3,
+        ex:i-release1 ;
+    time:intervalDuring ex:i-hold-agv1,
+        ex:i-ls-apas-F,
+        ex:i-ls-cart-S,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S ;
+    time:intervalMeets ex:i-ls-agv2-P ;
+    time:intervalOverlaps ex:i-fillRun1,
+        ex:i-ls-agv1-F,
+        ex:i-ls-gripper1-FillingStation-carried .
+
+ex:i-release1 time:intervalBefore ex:i-ls-cart-P,
+        ex:i-moveCart,
+        ex:i-pick2,
+        ex:i-pick3 ;
+    time:intervalDuring ex:i-fillRun1,
+        ex:i-ls-agv1-F,
+        ex:i-ls-agv2-P,
+        ex:i-ls-apas-F,
+        ex:i-ls-cart-S,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S ;
+    time:intervalFinishes ex:i-hold-agv1,
+        ex:i-ls-gripper1-FillingStation-carried ;
+    time:intervalMeets ex:i-ls-gripper1-FillingStation-released .
+
+ex:i-ls-gripper1-FillingStation-carried time:intervalBefore ex:i-ls-cart-P,
+        ex:i-moveCart,
+        ex:i-pick2,
+        ex:i-pick3 ;
+    time:intervalDuring ex:i-ls-apas-F,
+        ex:i-ls-cart-S,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S ;
+    time:intervalFinishes ex:i-hold-agv1 ;
+    time:intervalMeets ex:i-ls-gripper1-FillingStation-released ;
+    time:intervalOverlaps ex:i-fillRun1,
+        ex:i-ls-agv2-P ;
+    time:intervalStarts ex:i-ls-agv1-F .
+
+ex:i-hold-agv1 time:intervalBefore ex:i-ls-cart-P,
+        ex:i-moveCart,
+        ex:i-pick2,
+        ex:i-pick3 ;
+    time:intervalDuring ex:i-ls-apas-F,
+        ex:i-ls-cart-S,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S ;
+    time:intervalMeets ex:i-ls-gripper1-FillingStation-released ;
+    time:intervalOverlaps ex:i-fillRun1,
+        ex:i-ls-agv1-F,
+        ex:i-ls-agv2-P .
+
+ex:i-ls-gripper1-FillingStation-released time:intervalBefore ex:i-ls-cart-P,
+        ex:i-moveCart,
+        ex:i-pick3 ;
+    time:intervalDuring ex:i-fillRun1,
+        ex:i-ls-agv1-F,
+        ex:i-ls-agv2-P,
+        ex:i-ls-apas-F,
+        ex:i-ls-cart-S,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S ;
+    time:intervalMeets ex:i-pick2 .
+
+ex:i-pick2 time:intervalBefore ex:i-ls-cart-P,
+        ex:i-moveCart,
+        ex:i-pick3 ;
+    time:intervalDuring ex:i-fillRun1,
+        ex:i-ls-agv1-F,
+        ex:i-ls-agv2-P,
+        ex:i-ls-apas-F,
+        ex:i-ls-cart-S,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S .
+
+ex:i-ls-agv1-F time:intervalBefore ex:i-ls-cart-P,
+        ex:i-pick3 ;
+    time:intervalDuring ex:i-ls-apas-F,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S ;
+    time:intervalFinishes ex:i-ls-cart-S ;
+    time:intervalMeets ex:i-moveCart ;
+    time:intervalOverlaps ex:i-fillRun1,
+        ex:i-ls-agv2-P .
+
+ex:i-ls-cart-S time:intervalBefore ex:i-ls-cart-P,
+        ex:i-pick3 ;
+    time:intervalDuring ex:i-ls-apas-F ;
+    time:intervalMeets ex:i-moveCart ;
+    time:intervalOverlaps ex:i-fillRun1,
+        ex:i-ls-agv2-P ;
+    time:intervalStarts ex:i-ls-crate-F,
+        ex:i-ls-screw-S .
+
+ex:i-moveCart time:intervalBefore ex:i-pick3 ;
+    time:intervalDuring ex:i-fillRun1,
+        ex:i-ls-agv2-P,
+        ex:i-ls-apas-F,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S ;
+    time:intervalMeets ex:i-ls-cart-P .
+
+ex:i-fillRun1 time:intervalBefore ex:i-pick3 ;
+    time:intervalDuring ex:i-ls-apas-F,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S ;
+    time:intervalOverlaps ex:i-ls-agv2-P,
+        ex:i-ls-cart-P .
+
+ex:i-pick3 time:intervalDuring ex:i-ls-agv2-P,
+        ex:i-ls-apas-F,
+        ex:i-ls-cart-P,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S .
+
+ex:i-ls-cart-P time:intervalFinishes ex:i-ls-agv2-P,
+        ex:i-ls-apas-F,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S .
+
+ex:i-ls-agv2-P time:intervalFinishes ex:i-ls-apas-F,
+        ex:i-ls-crate-F,
+        ex:i-ls-screw-S .
+
+ex:i-ls-crate-F time:intervalEquals ex:i-ls-screw-S ;
+    time:intervalFinishes ex:i-ls-apas-F .
+
+ex:i-ls-screw-S time:intervalFinishes ex:i-ls-apas-F .
+

@@ -1,0 +1,94 @@
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ssn:  <http://www.w3.org/ns/ssn/> .
+@prefix s4syst: <https://saref.etsi.org/saref4syst/> .
+@prefix cap:  <http://purl.org/capability/ontology/> .
+@prefix onto: <https://ci.mines-stetienne.fr/kg/ontology#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix allen: <https://example.org/ind/allen#> .
+@prefix rcc:  <https://purl.org/region/rcc8/> .
+@prefix pl:   <https://example.org/ind/places#> .
+@prefix mont: <http://purl.org/machine/ontology/> .
+@prefix ev:   <https://example.org/ind/events#> .
+@prefix it:   <https://example.org/ind/itineraries#> .
+
+<https://example.org/ind/places> a owl:Ontology ;
+    rdfs:label "Places ontology"@en ;
+    rdfs:comment "Industrial place hierarchy and general spatial relations grounded in RCC8."@en ;
+    dct:title "Places ontology"@en ;
+    dct:created "2026-12-13"^^xsd:date ;
+    dct:creator "Killian and Rishi" ;
+    owl:versionInfo "1.0";
+    owl:imports <https://purl.org/region/rcc8/> .
+
+#
+# Classes
+#
+pl:Place a owl:Class ;
+    rdfs:label "place"@en ;
+    rdfs:comment "A region of space that has an identity in the industrial environment (a building, an area, a station...)."@en ;
+    rdfs:subClassOf rcc:Region .
+
+pl:Warehouse a owl:Class ;
+    rdfs:label "warehouse"@en ;
+    rdfs:comment "A place dedicated to storing goods, tools or parts."@en ;
+    rdfs:subClassOf pl:Place .
+
+pl:LogisticsPlatform a owl:Class ;
+    rdfs:label "logistics platform"@en ;
+    rdfs:comment "A place where goods are received, sorted and shipped. Disjoint from warehouse."@en ;
+    rdfs:subClassOf pl:Place ;
+    owl:disjointWith pl:Warehouse .
+
+pl:Workstation a owl:Class ;
+    rdfs:label "workstation"@en ;
+    rdfs:comment "A place where a machine operates or an operation is carried out."@en ;
+    rdfs:subClassOf pl:Place .
+
+pl:Passage a owl:Class ;
+    rdfs:label "passage"@en ;
+    rdfs:comment "A place whose function is to be traversed: corridor, junction, lane."@en ;
+    rdfs:subClassOf pl:Place .
+
+#
+# Spatial relations (built on RCC8)
+#
+pl:subPartOf a owl:ObjectProperty, owl:TransitiveProperty, owl:IrreflexiveProperty ;
+    rdfs:label "sub-part of"@en ;
+    rdfs:comment "The first place is a proper spatial part of the second. Super-property of rcc:tpp and rcc:ntpp, so it is derived from RCC8 facts."@en ;
+    rdfs:domain pl:Place ;
+    rdfs:range pl:Place .
+
+pl:interiorOverlaps a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "interior overlaps"@en ;
+    rdfs:comment "The two places have interiors in common: po, eq, tpp, tppi, ntpp or ntppi. Used to decide whether two movements can occupy the same space."@en ;
+    rdfs:domain pl:Place ;
+    rdfs:range pl:Place .
+
+pl:sharesSpace a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "shares space with"@en ;
+    rdfs:comment "The two places are the same place or have overlapping interiors. Reflexive on places (rule), and a super-property of pl:interiorOverlaps. Used to compare places in conflict detection."@en ;
+    rdfs:domain pl:Place ;
+    rdfs:range pl:Place .
+
+pl:interiorOverlaps rdfs:subPropertyOf pl:sharesSpace .
+#
+# Axioms
+#
+rcc:po rdfs:subPropertyOf pl:interiorOverlaps .
+rcc:eq rdfs:subPropertyOf pl:interiorOverlaps .
+rcc:tpp rdfs:subPropertyOf pl:interiorOverlaps .
+rcc:tppi rdfs:subPropertyOf pl:interiorOverlaps .
+rcc:ntpp rdfs:subPropertyOf pl:interiorOverlaps .
+rcc:ntppi rdfs:subPropertyOf pl:interiorOverlaps .
+rcc:tpp rdfs:subPropertyOf pl:subPartOf .
+rcc:ntpp rdfs:subPropertyOf pl:subPartOf .
+rcc:ec rdfs:subPropertyOf pl:adjacentTo .
+
+# a part of a place that is disconnected from X is itself disconnected from X
+rcc:dc owl:propertyChainAxiom ( pl:subPartOf rcc:dc ) .
+

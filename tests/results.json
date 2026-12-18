@@ -1,0 +1,222 @@
+{
+ "coverage": {
+  "classes": 36,
+  "properties": 61,
+  "uncovered_classes": [],
+  "uncovered_properties": []
+ },
+ "valid": {
+  "conforms": true,
+  "violations": []
+ },
+ "faulty": {
+  "conforms": false,
+  "violations": [
+   [
+    "badAction",
+    "C10: the agent does not have the function the action realizes.",
+    "apas-pick"
+   ],
+   [
+    "badRelease",
+    "C2: release of an object that the agent has not picked (or already released).",
+    "screwdriver1"
+   ],
+   [
+    "badPick",
+    "C4: the object is already held (picked earlier and not released).",
+    "crate1"
+   ],
+   [
+    "badPick2",
+    "C5: the picking agent is not located where the pick occurs.",
+    "StorageZone"
+   ],
+   [
+    "badMove",
+    "C7: the agent is not at the start place of the move when it starts.",
+    "FillingStation"
+   ],
+   [
+    "badMove",
+    "C8: the agent is not at the destination when the move ends.",
+    "StorageZone"
+   ]
+  ]
+ },
+ "cqs": {
+  "cq1": {
+   "query": "# CQ1 What are the available tools in a specific place P (at time ?t)?\nPREFIX time: <http://www.w3.org/2006/time#> PREFIX allen: <https://example.org/ind/allen#> PREFIX pl: <https://example.org/ind/places#>\nPREFIX mont: <http://purl.org/machine/ontology/> PREFIX ev: <https://example.org/ind/events#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/ind/example#>\nSELECT DISTINCT ?tool WHERE {\n  VALUES (?P ?t) { (ex:StorageZone \"%T%\"^^xsd:dateTime) }\n  ?tool a/rdfs:subClassOf* mont:Tool .\n  ?ls a ev:LocationState ; ev:locatedEntity ?tool ; ev:atPlace ?lp ; ev:hasTime ?i .\n  ?lp pl:subPartOf* ?P .\n  ?i allen:start ?s . OPTIONAL { ?i allen:end ?e }\n  FILTER(?s <= ?t && (!BOUND(?e) || ?e > ?t))\n  FILTER NOT EXISTS {                       # not currently held by a robot\n    ?h a ev:HoldingState ; ev:heldThing ?tool ; ev:hasTime ?hi . ?hi allen:start ?hs . OPTIONAL { ?hi allen:end ?he }\n    FILTER(?hs <= ?t && (!BOUND(?he) || ?he > ?t))\n  }\n}\n",
+   "runs": [
+    {
+     "param": "2026-12-01T08:00:00Z",
+     "vars": [
+      "tool"
+     ],
+     "rows": [
+      [
+       "gripper1"
+      ],
+      [
+       "screwdriver1"
+      ]
+     ]
+    },
+    {
+     "param": "2026-12-01T08:20:00Z",
+     "vars": [
+      "tool"
+     ],
+     "rows": [
+      [
+       "screwdriver1"
+      ]
+     ]
+    }
+   ]
+  },
+  "cq2": {
+   "query": "# CQ2 Where was robot R at time t?\nPREFIX time: <http://www.w3.org/2006/time#> PREFIX allen: <https://example.org/ind/allen#> PREFIX ev: <https://example.org/ind/events#> PREFIX it: <https://example.org/ind/itineraries#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/ind/example#>\nSELECT ?robot ?place ?leg WHERE {\n  { VALUES (?robot ?t) { (ex:agv1 \"2026-12-01T08:15:00Z\"^^xsd:dateTime) (ex:agv2 \"2026-12-01T08:20:00Z\"^^xsd:dateTime) }\n    ?ls a ev:LocationState ; ev:locatedEntity ?robot ; ev:atPlace ?place ; ev:hasTime ?i .\n    ?i allen:start ?s . OPTIONAL { ?i allen:end ?e } FILTER(?s <= ?t && (!BOUND(?e) || ?e >= ?t)) }\n  UNION   # no location state: the robot is in transit on a leg\n  { VALUES (?robot ?t) { (ex:agv1 \"2026-12-01T08:15:00Z\"^^xsd:dateTime) (ex:agv2 \"2026-12-01T08:20:00Z\"^^xsd:dateTime) }\n    ?leg a it:Leg ; ev:agent ?robot ; ev:hasTime ?i . ?i allen:start ?s ; allen:end ?e . FILTER(?s < ?t && ?t < ?e) }\n}\n",
+   "runs": [
+    {
+     "param": null,
+     "vars": [
+      "robot",
+      "place",
+      "leg"
+     ],
+     "rows": [
+      [
+       "agv1",
+       "Corridor",
+       ""
+      ],
+      [
+       "agv2",
+       "",
+       "leg4"
+      ]
+     ]
+    }
+   ]
+  },
+  "cq3": {
+   "query": "# CQ3 What events happened before robot R moved to place P?\nPREFIX ev: <https://example.org/ind/events#> PREFIX ex: <https://example.org/ind/example#>\nSELECT DISTINCT ?event WHERE {\n  VALUES (?R ?P) { (ex:agv1 ex:FillingStation) }\n  ?move a ev:MoveEvent ; ev:agent ?R ; ev:toPlace ?P .\n  ?event a ev:Event ; ev:precedes ?move .          # derived: hasTime o (before | meets) o isTimeOf\n}\n",
+   "runs": [
+    {
+     "param": null,
+     "vars": [
+      "event"
+     ],
+     "rows": [
+      [
+       "calibration"
+      ],
+      [
+       "leg1"
+      ],
+      [
+       "leg3"
+      ],
+      [
+       "pick1"
+      ]
+     ]
+    }
+   ]
+  },
+  "cq4": {
+   "query": "# CQ4 What sequence of places did a moving entity visit during move event e?\nPREFIX ev: <https://example.org/ind/events#> PREFIX it: <https://example.org/ind/itineraries#> PREFIX ex: <https://example.org/ind/example#>\nSELECT ?pos ?place WHERE {\n  VALUES ?e { ex:trip1 }\n  { ?e it:hasLeg ?l . ?l it:legIndex 1 ; ev:fromPlace ?place . BIND(0 AS ?pos) }\n  UNION\n  { ?e it:hasLeg ?l . ?l it:legIndex ?pos ; ev:toPlace ?place }\n} ORDER BY ?pos\n",
+   "runs": [
+    {
+     "param": null,
+     "vars": [
+      "pos",
+      "place"
+     ],
+     "rows": [
+      [
+       "0",
+       "StorageZone"
+      ],
+      [
+       "1",
+       "Corridor"
+      ],
+      [
+       "2",
+       "FillingStation"
+      ]
+     ]
+    }
+   ]
+  },
+  "cq5": {
+   "query": "# CQ5 What machines can do function F?\nPREFIX cap: <http://purl.org/capability/ontology/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?machine ?function WHERE {\n  VALUES ?F { cap:PickCapability }\n  ?machine cap:hasCapacity ?function . ?function a/rdfs:subClassOf* ?F .\n}\n",
+   "runs": [
+    {
+     "param": null,
+     "vars": [
+      "machine",
+      "function"
+     ],
+     "rows": [
+      [
+       "agv1",
+       "agv1-pick"
+      ],
+      [
+       "agv2",
+       "agv2-pick"
+      ],
+      [
+       "bosch-apas",
+       "apas-pick"
+      ]
+     ]
+    }
+   ]
+  },
+  "cq6": {
+   "query": "# CQ6 What robots are or were located at the same place at the same time?\nPREFIX time: <http://www.w3.org/2006/time#> PREFIX allen: <https://example.org/ind/allen#> PREFIX pl: <https://example.org/ind/places#> PREFIX ev: <https://example.org/ind/events#>\nPREFIX mont: <http://purl.org/machine/ontology/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?r1 ?r2 ?place1 ?place2 ?from ?to WHERE {\n  ?r1 ev:coLocatedWith ?r2 . FILTER(STR(?r1) < STR(?r2))\n  ?s1 ev:locatedEntity ?r1 ; ev:atPlace ?place1 ; ev:hasTime ?i1 . ?s2 ev:locatedEntity ?r2 ; ev:atPlace ?place2 ; ev:hasTime ?i2 .\n  ?i1 allen:intersects ?i2 . ?place1 pl:interiorOverlaps? ?place2 .\n  ?i1 allen:start ?a1 ; allen:end ?b1 . ?i2 allen:start ?a2 ; allen:end ?b2 .\n  BIND(IF(?a1 > ?a2, ?a1, ?a2) AS ?from) BIND(IF(?b1 < ?b2, ?b1, ?b2) AS ?to)\n}\n",
+   "runs": [
+    {
+     "param": null,
+     "vars": [
+      "r1",
+      "r2",
+      "place1",
+      "place2",
+      "from",
+      "to"
+     ],
+     "rows": [
+      [
+       "bosch-apas",
+       "agv1",
+       "FillingStation",
+       "FillingStation",
+       "2026-12-01T08:20:00+00:00",
+       "2026-12-01T08:40:00+00:00"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "checks": {
+  "head-on legs cross (leg1, leg3)": true,
+  "legs crossing at an intermediate place (leg2, leg4)": true,
+  "crossing implies overlap, and overlap is symmetric": true,
+  "AGV1 and the APAS arm are co-located": true,
+  "a machine with a move capability is a mobile machine (agv2)": true,
+  "cable output->input gives direct downstream (VL10 -> DX10)": true,
+  "downstream + connection makes the points areas (DX10 side port)": true,
+  "moving while holding carries the object (leg2 carries gripper1)": true,
+  "a release makes the object available": true,
+  "pick1 precedes leg2 (Allen before or meets)": true,
+  "junction is a sub-part of Espace Fauriel (RCC chain)": true,
+  "storage zone is disconnected from the delivery dock (RCC)": true,
+  "Allen composition re-derives a removed fact (pick1 before leg4)": true
+ }
+}

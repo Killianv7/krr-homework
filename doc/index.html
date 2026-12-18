@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Industrial robot environments: documentation</title><style>:root{--bg:#fff;--fg:#1d2129;--mut:#5b6472;--line:#d9dde3;--acc:#1f5fbf;--code:#f3f5f8}@media(prefers-color-scheme:dark){:root{--bg:#14171c;--fg:#e4e7ec;--mut:#9aa3b1;--line:#2b313b;--acc:#7ab0ff;--code:#1d222a}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}main{max-width:60rem;margin:auto;padding:1.2rem}h2{margin-top:2.2rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:.6rem 0}th,td{border:1px solid var(--line);padding:.3rem .5rem;text-align:left;font-size:14px;vertical-align:top}.sc{overflow-x:auto}
+code,pre{background:var(--code);border-radius:4px;font:13px/1.45 ui-monospace,monospace}code{padding:.1rem .25rem}pre{padding:.6rem;overflow-x:auto}.mut{color:var(--mut);font-size:14px}.ok{color:#1a7f37;font-weight:600}.bad{color:#c62828;font-weight:600}.st{font-size:12px;color:var(--mut)}.c{text-align:center;font-size:12px}</style></head><body><main><p class="mut"><a href="index.html">Index</a> · <a href="time/index.html">Time</a> · <a href="space/index.html">Space</a> · <a href="itineraries/index.html">Itineraries</a> · <a href="events/index.html">Events</a> · <a href="machines/index.html">Machines</a> · <a href="capabilities/index.html">Capabilities</a></p><h1>Industrial robot environments: documentation</h1><p>Knowledge model for industrial robot environments (machines, places, tools, events and itineraries), built on the starter files <code>mont.ttl</code>, <code>cap.ttl</code>, <code>rcc.ttl</code> and the IT'm Factory knowledge graph.</p>
+<h2>Modules</h2><table><tr><th>Module</th><th>Vocabulary file</th><th>Documentation</th></tr>
+<tr><td>Time (Allen)</td><td><code>src/voc/allen.ttl</code></td><td><a href="time/index.html">time</a></td></tr>
+<tr><td>Space (RCC8, places)</td><td><code>src/voc/rcc.ttl</code>, <code>places.ttl</code></td><td><a href="space/index.html">space</a></td></tr>
+<tr><td>Itineraries</td><td><code>src/voc/itineraries.ttl</code></td><td><a href="itineraries/index.html">itineraries</a></td></tr>
+<tr><td>Events, actions, states</td><td><code>src/voc/events.ttl</code></td><td><a href="events/index.html">events</a></td></tr>
+<tr><td>Machines, robots</td><td><code>src/voc/mont.ttl</code></td><td><a href="machines/index.html">machines</a></td></tr>
+<tr><td>Capabilities (functions)</td><td><code>src/voc/cap.ttl</code></td><td><a href="capabilities/index.html">capabilities</a></td></tr></table>
+<h2>Design choices</h2><ul>
+<li><strong>Rules in GraphDB format</strong> (<code>src/rules/rules.pie</code>, one file): generic RDFS/OWL rules, Allen inverses and compositions, RCC8, places, machines, events and itineraries. Rules cannot use negation, date arithmetic or create new resources, so: temporal reasoning works on <em>Allen relations</em> between intervals (<code>src/kg-allen.ttl</code> states the relations known in the example), and states that rules cannot create (location of carried or released objects) are stated in the knowledge graph.</li>
+<li><strong>Pre-conditions</strong> (must-statements) are SHACL constraints; <strong>post-conditions</strong> are rules.</li>
+<li>Starter files are kept; our additions follow the line <em>EXTENSIONS</em> in each. Fixes of the starter files are listed in README.md.</li>
+<li>The 13 Allen relations use the IRIs of the W3C Time ontology; helper relations (<code>allen:inside</code>, <code>allen:intersects</code>, <code>pl:sharesSpace</code>, <code>it:usesPlace</code>) keep the itinerary rules short.</li></ul>
+<h2>Competency questions</h2><p>Results on the example graph after applying the rules.</p><h3>1. What are the available tools in a specific place P? (at 08:00 and 08:20)</h3><p class="mut">File <code>src/queries/cq1.rq</code></p><pre># CQ1 What are the available tools in a specific place P (at time ?t)?
+PREFIX time: &lt;http://www.w3.org/2006/time#&gt; PREFIX allen: &lt;https://example.org/ind/allen#&gt; PREFIX pl: &lt;https://example.org/ind/places#&gt;
+PREFIX mont: &lt;http://purl.org/machine/ontology/&gt; PREFIX ev: &lt;https://example.org/ind/events#&gt;
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; PREFIX xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; PREFIX ex: &lt;https://example.org/ind/example#&gt;
+SELECT DISTINCT ?tool WHERE {
+  VALUES (?P ?t) { (ex:StorageZone &quot;%T%&quot;^^xsd:dateTime) }
+  ?tool a/rdfs:subClassOf* mont:Tool .
+  ?ls a ev:LocationState ; ev:locatedEntity ?tool ; ev:atPlace ?lp ; ev:hasTime ?i .
+  ?lp pl:subPartOf* ?P .
+  ?i allen:start ?s . OPTIONAL { ?i allen:end ?e }
+  FILTER(?s &lt;= ?t &amp;&amp; (!BOUND(?e) || ?e &gt; ?t))
+  FILTER NOT EXISTS {                       # not currently held by a robot
+    ?h a ev:HoldingState ; ev:heldThing ?tool ; ev:hasTime ?hi . ?hi allen:start ?hs . OPTIONAL { ?hi allen:end ?he }
+    FILTER(?hs &lt;= ?t &amp;&amp; (!BOUND(?he) || ?he &gt; ?t))
+  }
+}</pre><table><tr><th>tool</th></tr><tr><td>gripper1</td></tr><tr><td>screwdriver1</td></tr></table><table><tr><th>tool</th></tr><tr><td>screwdriver1</td></tr></table><h3>2. Where was robot R at time t?</h3><p class="mut">File <code>src/queries/cq2.rq</code></p><pre># CQ2 Where was robot R at time t?
+PREFIX time: &lt;http://www.w3.org/2006/time#&gt; PREFIX allen: &lt;https://example.org/ind/allen#&gt; PREFIX ev: &lt;https://example.org/ind/events#&gt; PREFIX it: &lt;https://example.org/ind/itineraries#&gt;
+PREFIX xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; PREFIX ex: &lt;https://example.org/ind/example#&gt;
+SELECT ?robot ?place ?leg WHERE {
+  { VALUES (?robot ?t) { (ex:agv1 &quot;2026-12-01T08:15:00Z&quot;^^xsd:dateTime) (ex:agv2 &quot;2026-12-01T08:20:00Z&quot;^^xsd:dateTime) }
+    ?ls a ev:LocationState ; ev:locatedEntity ?robot ; ev:atPlace ?place ; ev:hasTime ?i .
+    ?i allen:start ?s . OPTIONAL { ?i allen:end ?e } FILTER(?s &lt;= ?t &amp;&amp; (!BOUND(?e) || ?e &gt;= ?t)) }
+  UNION   # no location state: the robot is in transit on a leg
+  { VALUES (?robot ?t) { (ex:agv1 &quot;2026-12-01T08:15:00Z&quot;^^xsd:dateTime) (ex:agv2 &quot;2026-12-01T08:20:00Z&quot;^^xsd:dateTime) }
+    ?leg a it:Leg ; ev:agent ?robot ; ev:hasTime ?i . ?i allen:start ?s ; allen:end ?e . FILTER(?s &lt; ?t &amp;&amp; ?t &lt; ?e) }
+}</pre><table><tr><th>robot</th><th>place</th><th>leg</th></tr><tr><td>agv1</td><td>Corridor</td><td></td></tr><tr><td>agv2</td><td></td><td>leg4</td></tr></table><h3>3. What events happened before robot R moved to place P?</h3><p class="mut">File <code>src/queries/cq3.rq</code></p><pre># CQ3 What events happened before robot R moved to place P?
+PREFIX ev: &lt;https://example.org/ind/events#&gt; PREFIX ex: &lt;https://example.org/ind/example#&gt;
+SELECT DISTINCT ?event WHERE {
+  VALUES (?R ?P) { (ex:agv1 ex:FillingStation) }
+  ?move a ev:MoveEvent ; ev:agent ?R ; ev:toPlace ?P .
+  ?event a ev:Event ; ev:precedes ?move .          # derived: hasTime o (before | meets) o isTimeOf
+}</pre><table><tr><th>event</th></tr><tr><td>calibration</td></tr><tr><td>leg1</td></tr><tr><td>leg3</td></tr><tr><td>pick1</td></tr></table><h3>4. What sequence of places did a moving entity visit during a move event e?</h3><p class="mut">File <code>src/queries/cq4.rq</code></p><pre># CQ4 What sequence of places did a moving entity visit during move event e?
+PREFIX ev: &lt;https://example.org/ind/events#&gt; PREFIX it: &lt;https://example.org/ind/itineraries#&gt; PREFIX ex: &lt;https://example.org/ind/example#&gt;
+SELECT ?pos ?place WHERE {
+  VALUES ?e { ex:trip1 }
+  { ?e it:hasLeg ?l . ?l it:legIndex 1 ; ev:fromPlace ?place . BIND(0 AS ?pos) }
+  UNION
+  { ?e it:hasLeg ?l . ?l it:legIndex ?pos ; ev:toPlace ?place }
+} ORDER BY ?pos</pre><table><tr><th>pos</th><th>place</th></tr><tr><td>0</td><td>StorageZone</td></tr><tr><td>1</td><td>Corridor</td></tr><tr><td>2</td><td>FillingStation</td></tr></table><h3>5. What machines can do function F?</h3><p class="mut">File <code>src/queries/cq5.rq</code></p><pre># CQ5 What machines can do function F?
+PREFIX cap: &lt;http://purl.org/capability/ontology/&gt; PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+SELECT DISTINCT ?machine ?function WHERE {
+  VALUES ?F { cap:PickCapability }
+  ?machine cap:hasCapacity ?function . ?function a/rdfs:subClassOf* ?F .
+}</pre><table><tr><th>machine</th><th>function</th></tr><tr><td>agv1</td><td>agv1-pick</td></tr><tr><td>agv2</td><td>agv2-pick</td></tr><tr><td>bosch-apas</td><td>apas-pick</td></tr></table><h3>6. What robots are or were located at the same place at the same time?</h3><p class="mut">File <code>src/queries/cq6.rq</code></p><pre># CQ6 What robots are or were located at the same place at the same time?
+PREFIX time: &lt;http://www.w3.org/2006/time#&gt; PREFIX allen: &lt;https://example.org/ind/allen#&gt; PREFIX pl: &lt;https://example.org/ind/places#&gt; PREFIX ev: &lt;https://example.org/ind/events#&gt;
+PREFIX mont: &lt;http://purl.org/machine/ontology/&gt; PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+SELECT ?r1 ?r2 ?place1 ?place2 ?from ?to WHERE {
+  ?r1 ev:coLocatedWith ?r2 . FILTER(STR(?r1) &lt; STR(?r2))
+  ?s1 ev:locatedEntity ?r1 ; ev:atPlace ?place1 ; ev:hasTime ?i1 . ?s2 ev:locatedEntity ?r2 ; ev:atPlace ?place2 ; ev:hasTime ?i2 .
+  ?i1 allen:intersects ?i2 . ?place1 pl:interiorOverlaps? ?place2 .
+  ?i1 allen:start ?a1 ; allen:end ?b1 . ?i2 allen:start ?a2 ; allen:end ?b2 .
+  BIND(IF(?a1 &gt; ?a2, ?a1, ?a2) AS ?from) BIND(IF(?b1 &lt; ?b2, ?b1, ?b2) AS ?to)
+}</pre><table><tr><th>r1</th><th>r2</th><th>place1</th><th>place2</th><th>from</th><th>to</th></tr><tr><td>bosch-apas</td><td>agv1</td><td>FillingStation</td><td>FillingStation</td><td>2026-12-01T08:20:00+00:00</td><td>2026-12-01T08:40:00+00:00</td></tr></table>
+<h2>Tests</h2><p>Run <code>python3 tools/run_tests.py</code>.</p><ul><li>Coverage: <code>src/kg.ttl</code> instantiates 36/36 classes and 61/61 properties of the vocabularies.</li>
+<li>Valid scenario: <span class="ok">all constraints satisfied</span>.</li>
+<li>Faulty scenario (<code>tests/kg-violations.ttl</code>): 6 violations reported:<ul><li><code>badAction</code>: C10: the agent does not have the function the action realizes.</li><li><code>badRelease</code>: C2: release of an object that the agent has not picked (or already released).</li><li><code>badPick</code>: C4: the object is already held (picked earlier and not released).</li><li><code>badPick2</code>: C5: the picking agent is not located where the pick occurs.</li><li><code>badMove</code>: C7: the agent is not at the start place of the move when it starts.</li><li><code>badMove</code>: C8: the agent is not at the destination when the move ends.</li></ul></li></ul>
+<table><tr><th>Derived fact checked</th><th>Result</th></tr><tr><td>head-on legs cross (leg1, leg3)</td><td class="ok">yes</td></tr><tr><td>legs crossing at an intermediate place (leg2, leg4)</td><td class="ok">yes</td></tr><tr><td>crossing implies overlap, and overlap is symmetric</td><td class="ok">yes</td></tr><tr><td>AGV1 and the APAS arm are co-located</td><td class="ok">yes</td></tr><tr><td>a machine with a move capability is a mobile machine (agv2)</td><td class="ok">yes</td></tr><tr><td>cable output-&gt;input gives direct downstream (VL10 -&gt; DX10)</td><td class="ok">yes</td></tr><tr><td>downstream + connection makes the points areas (DX10 side port)</td><td class="ok">yes</td></tr><tr><td>moving while holding carries the object (leg2 carries gripper1)</td><td class="ok">yes</td></tr><tr><td>a release makes the object available</td><td class="ok">yes</td></tr><tr><td>pick1 precedes leg2 (Allen before or meets)</td><td class="ok">yes</td></tr><tr><td>junction is a sub-part of Espace Fauriel (RCC chain)</td><td class="ok">yes</td></tr><tr><td>storage zone is disconnected from the delivery dock (RCC)</td><td class="ok">yes</td></tr><tr><td>Allen composition re-derives a removed fact (pick1 before leg4)</td><td class="ok">yes</td></tr></table><p class="mut">See also README.md and AI_USAGE.md at the root of the repository.</p></main></body></html>

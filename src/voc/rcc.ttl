@@ -1,0 +1,114 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rcc: <https://purl.org/region/rcc8/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+#
+# Ontology description
+#
+rcc: a owl:Ontology;
+    rdfs:label "The RCC8 ontology";
+    rdfs:comment "An ontology for the Region Connection Calculus."@en .
+
+#
+# Class
+#
+rcc:Region a rdfs:Class, owl:Class;
+    rdfs:label "region"@en;
+    rdfs:comment "A continuous extent of space. Mathematically, given a topological space, this concepts corresponds to a compact subspace with finite diameter and non-empty interior."@en .
+
+#
+# Properties
+#
+rcc:dc a rdf:Property, owl:ObjectProperty;
+    rdfs:label "disconnected"@en;
+    rdfs:comment "The two regions are completely disconnected (there are no common pieces)."@en;
+    rdfs:domain rcc:Region;
+    rdfs:range rcc:Region .
+
+rcc:ec a rdf:Property, owl:ObjectProperty;
+    rdfs:label "externally connected"@en;
+    rdfs:comment "the boundaries of the regions touch, but their interiors are disjoint"@en;
+    rdfs:domain rcc:Region;
+    rdfs:range rcc:Region .
+
+rcc:po a rdf:Property, owl:ObjectProperty;
+    rdfs:label "partially overlapping"@en;
+    rdfs:comment "the two regions partially overlap (there are disjoint sub parts, and some part of one is included in some part of the other)"@en;
+    rdfs:domain rcc:Region;
+    rdfs:range rcc:Region .
+
+rcc:eq a rdf:Property, owl:ObjectProperty;
+    rdfs:label "equal"@en;
+    rdfs:comment "two regions have the same spatial extent"@en;
+    rdfs:domain rcc:Region;
+    rdfs:range rcc:Region .
+
+rcc:tpp a rdf:Property, owl:ObjectProperty;
+    rdfs:label "tangential proper part"@en;
+    rdfs:comment "the first region is entirely inside the second region and their boundaries touch each other from the inside"@en;
+    rdfs:domain rcc:Region;
+    rdfs:range rcc:Region .
+
+rcc:tppi a rdf:Property, owl:ObjectProperty;
+    rdfs:label "tangential proper part inverse"@en;
+    rdfs:comment "the first region entirely contains the second region and their boundaries touch each other from the inside"@en;
+    rdfs:domain rcc:Region;
+    rdfs:range rcc:Region .
+
+rcc:ntpp a rdf:Property, owl:ObjectProperty;
+    rdfs:label "non-tangential proper part"@en;
+    rdfs:comment "the first region is entirely inside the second region and their boundaries do not touch"@en;
+    rdfs:domain rcc:Region;
+    rdfs:range rcc:Region .
+
+rcc:ntppi a rdf:Property, owl:ObjectProperty;
+    rdfs:label "non-tangential proper part inverse"@en;
+    rdfs:comment "the first region entirely contains the second region and their boundaries do not touch"@en;
+    rdfs:domain rcc:Region;
+    rdfs:range rcc:Region .
+
+#
+# Logical characteristics of the eight relations (the terms themselves are defined in the starter part)
+#
+rcc:dc a owl:SymmetricProperty .
+rcc:ec a owl:SymmetricProperty .
+rcc:po a owl:SymmetricProperty .
+rcc:eq a owl:SymmetricProperty, owl:TransitiveProperty .
+rcc:tpp owl:inverseOf rcc:tppi .
+rcc:ntpp a owl:TransitiveProperty ;
+    owl:inverseOf rcc:ntppi .
+rcc:ntppi a owl:TransitiveProperty .
+
+[] a owl:AllDisjointProperties ;
+    owl:members ( rcc:dc rcc:ec rcc:po rcc:eq rcc:tpp rcc:tppi rcc:ntpp rcc:ntppi ) .
+
+#
+# Composition axioms: all entries of the RCC8 table with a single possible result (see docs for the others)
+#
+rcc:dc owl:propertyChainAxiom ( rcc:dc rcc:eq ) .
+rcc:dc owl:propertyChainAxiom ( rcc:dc rcc:ntppi ) .
+rcc:dc owl:propertyChainAxiom ( rcc:dc rcc:tppi ) .
+rcc:ec owl:propertyChainAxiom ( rcc:ec rcc:eq ) .
+rcc:dc owl:propertyChainAxiom ( rcc:ec rcc:ntppi ) .
+rcc:dc owl:propertyChainAxiom ( rcc:eq rcc:dc ) .
+rcc:ec owl:propertyChainAxiom ( rcc:eq rcc:ec ) .
+rcc:ntpp owl:propertyChainAxiom ( rcc:eq rcc:ntpp ) .
+rcc:ntppi owl:propertyChainAxiom ( rcc:eq rcc:ntppi ) .
+rcc:po owl:propertyChainAxiom ( rcc:eq rcc:po ) .
+rcc:tpp owl:propertyChainAxiom ( rcc:eq rcc:tpp ) .
+rcc:tppi owl:propertyChainAxiom ( rcc:eq rcc:tppi ) .
+rcc:dc owl:propertyChainAxiom ( rcc:ntpp rcc:dc ) .
+rcc:dc owl:propertyChainAxiom ( rcc:ntpp rcc:ec ) .
+rcc:ntpp owl:propertyChainAxiom ( rcc:ntpp rcc:eq ) .
+rcc:ntpp owl:propertyChainAxiom ( rcc:ntpp rcc:tpp ) .
+rcc:ntppi owl:propertyChainAxiom ( rcc:ntppi rcc:eq ) .
+rcc:ntppi owl:propertyChainAxiom ( rcc:ntppi rcc:tppi ) .
+rcc:po owl:propertyChainAxiom ( rcc:po rcc:eq ) .
+rcc:dc owl:propertyChainAxiom ( rcc:tpp rcc:dc ) .
+rcc:tpp owl:propertyChainAxiom ( rcc:tpp rcc:eq ) .
+rcc:ntpp owl:propertyChainAxiom ( rcc:tpp rcc:ntpp ) .
+rcc:tppi owl:propertyChainAxiom ( rcc:tppi rcc:eq ) .
+rcc:ntppi owl:propertyChainAxiom ( rcc:tppi rcc:ntppi ) .
+
+

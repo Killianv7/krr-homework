@@ -1,0 +1,110 @@
+@prefix c: <https://example.org/ind/constraints#> .
+@prefix ev: <https://example.org/ind/events#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+c:ActionShape a sh:NodeShape ;
+    sh:sparql [ sh:message "C10: the agent does not have the function the action realizes."@en ;
+            sh:prefixes c:prefixes ;
+            sh:select "SELECT $this ?value WHERE { $this ev:agent ?a ; ev:realizes ?value . FILTER NOT EXISTS { ?a cap:hasCapacity ?value } }" ] ;
+    sh:targetClass ev:Action .
+
+c:MoveShape a sh:NodeShape ;
+    rdfs:comment "A move starts at its start place and ends at its destination."@en ;
+    sh:sparql [ sh:message "C7: the agent is not at the start place of the move when it starts."@en ;
+            sh:prefixes c:prefixes ;
+            sh:select """
+SELECT $this ?value WHERE {
+  $this ev:agent ?r ; ev:fromPlace ?value ; ev:hasTime ?ti . ?ti allen:start ?s .
+  FILTER NOT EXISTS {
+    ?ls a ev:LocationState ; ev:locatedEntity ?r ; ev:atPlace ?value ; ev:hasTime ?li . ?li allen:start ?b . OPTIONAL { ?li allen:end ?e }
+    FILTER(?b <= ?s && (!BOUND(?e) || ?e >= ?s))
+  }
+}""" ],
+        [ sh:message "C8: the agent is not at the destination when the move ends."@en ;
+            sh:prefixes c:prefixes ;
+            sh:select """
+SELECT $this ?value WHERE {
+  $this ev:agent ?r ; ev:toPlace ?value ; ev:hasTime ?ti . ?ti allen:end ?s .
+  FILTER NOT EXISTS {
+    ?ls a ev:LocationState ; ev:locatedEntity ?r ; ev:atPlace ?value ; ev:hasTime ?li . ?li allen:start ?b . OPTIONAL { ?li allen:end ?e }
+    FILTER(?b <= ?s && (!BOUND(?e) || ?e >= ?s))
+  }
+}""" ] ;
+    sh:targetClass ev:MoveEvent .
+
+c:PickShape a sh:NodeShape ;
+    rdfs:comment "An object that was taken and not released cannot be taken again; to pick, agent and object must be at the place of the pick."@en ;
+    sh:sparql [ sh:message "C4: the object is already held (picked earlier and not released)."@en ;
+            sh:prefixes c:prefixes ;
+            sh:select """
+SELECT $this ?value WHERE {
+  $this ev:object ?value ; ev:hasTime ?ti . ?ti allen:start ?s .
+  ?p2 a ev:PickEvent ; ev:object ?value ; ev:hasTime ?pi . ?pi allen:end ?pe .
+  FILTER(?p2 != $this && ?pe <= ?s)
+  FILTER NOT EXISTS { ?rel a ev:ReleaseEvent ; ev:object ?value ; ev:hasTime ?ri . ?ri allen:start ?rs . FILTER(?rs >= ?pe && ?rs <= ?s) }
+}""" ],
+        [ sh:message "C5: the picking agent is not located where the pick occurs."@en ;
+            sh:prefixes c:prefixes ;
+            sh:select """
+SELECT $this ?value WHERE {
+  $this ev:agent ?r ; ev:occursAt ?value ; ev:hasTime ?ti . ?ti allen:start ?s .
+  FILTER NOT EXISTS {
+    ?ls a ev:LocationState ; ev:locatedEntity ?r ; ev:atPlace ?lp ; ev:hasTime ?li . ?li allen:start ?b . OPTIONAL { ?li allen:end ?e }
+    ?lp pl:subPartOf* ?value .
+    FILTER(?b <= ?s && (!BOUND(?e) || ?e >= ?s))
+  }
+}""" ] ;
+    sh:targetClass ev:PickEvent .
+
+c:ReleaseShape a sh:NodeShape ;
+    rdfs:comment "A robot must have picked something before it releases it."@en ;
+    sh:sparql [ sh:message "C3: the releasing agent is not located where the release occurs."@en ;
+            sh:prefixes c:prefixes ;
+            sh:select """
+SELECT $this ?value WHERE {
+  $this ev:agent ?r ; ev:occursAt ?value ; ev:hasTime ?ti . ?ti allen:start ?s .
+  FILTER NOT EXISTS {
+    ?ls a ev:LocationState ; ev:locatedEntity ?r ; ev:atPlace ?lp ; ev:hasTime ?li . ?li allen:start ?b . OPTIONAL { ?li allen:end ?e }
+    ?lp pl:subPartOf* ?value .
+    FILTER(?b <= ?s && (!BOUND(?e) || ?e >= ?s))
+  }
+}""" ],
+        [ sh:message "C2: release of an object that the agent has not picked (or already released)."@en ;
+            sh:prefixes c:prefixes ;
+            sh:select """
+SELECT $this ?value WHERE {
+  $this ev:agent ?r ; ev:object ?value ; ev:hasTime ?ti . ?ti allen:start ?s .
+  FILTER NOT EXISTS {
+    ?p a ev:PickEvent ; ev:agent ?r ; ev:object ?value ; ev:hasTime ?pi . ?pi allen:end ?pe . FILTER(?pe <= ?s)
+    FILTER NOT EXISTS { ?rel a ev:ReleaseEvent ; ev:agent ?r ; ev:object ?value ; ev:hasTime ?ri . ?ri allen:start ?rs . FILTER(?rs >= ?pe && ?rs < ?s) }
+  }
+}""" ] ;
+    sh:targetClass ev:ReleaseEvent .
+
+c:prefixes sh:declare [ sh:namespace "https://example.org/ind/allen#"^^xsd:anyURI ;
+            sh:prefix "allen" ],
+        [ sh:namespace "https://example.org/ind/places#"^^xsd:anyURI ;
+            sh:prefix "pl" ],
+        [ sh:namespace "http://purl.org/machine/ontology/"^^xsd:anyURI ;
+            sh:prefix "mont" ],
+        [ sh:namespace "http://purl.org/capability/ontology/"^^xsd:anyURI ;
+            sh:prefix "cap" ],
+        [ sh:namespace "https://example.org/ind/events#"^^xsd:anyURI ;
+            sh:prefix "ev" ],
+        [ sh:namespace "https://example.org/ind/itineraries#"^^xsd:anyURI ;
+            sh:prefix "it" ],
+        [ sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ;
+            sh:prefix "rdfs" ],
+        [ sh:namespace "http://www.w3.org/2006/time#"^^xsd:anyURI ;
+            sh:prefix "time" ] .
+
+
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix mont: <http://purl.org/machine/ontology/> .
+@prefix c: <https://example.org/ind/constraints#> .
+c:ProductionLineShape a sh:NodeShape ; sh:targetClass mont:Machine ;
+    sh:sparql [ sh:message "C14: a direct downstream machine must be connected to it, from an output area to an input area."@en ; sh:prefixes c:prefixes ;
+      sh:select """SELECT $this ?value WHERE { $this mont:hasDirectDownstream ?value .
+        FILTER NOT EXISTS { ?c mont:fromPoint ?o ; mont:toPoint ?i . $this mont:hasOutputArea ?o . ?value mont:hasInputArea ?i } }""" ] .

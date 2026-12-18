@@ -1,0 +1,16 @@
+# CQ1 What are the available tools in a specific place P (at time ?t)?
+PREFIX time: <http://www.w3.org/2006/time#> PREFIX allen: <https://example.org/ind/allen#> PREFIX pl: <https://example.org/ind/places#>
+PREFIX mont: <http://purl.org/machine/ontology/> PREFIX ev: <https://example.org/ind/events#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/ind/example#>
+SELECT DISTINCT ?tool WHERE {
+  VALUES (?P ?t) { (ex:StorageZone "%T%"^^xsd:dateTime) }
+  ?tool a/rdfs:subClassOf* mont:Tool .
+  ?ls a ev:LocationState ; ev:locatedEntity ?tool ; ev:atPlace ?lp ; ev:hasTime ?i .
+  ?lp pl:subPartOf* ?P .
+  ?i allen:start ?s . OPTIONAL { ?i allen:end ?e }
+  FILTER(?s <= ?t && (!BOUND(?e) || ?e > ?t))
+  FILTER NOT EXISTS {                       # not currently held by a robot
+    ?h a ev:HoldingState ; ev:heldThing ?tool ; ev:hasTime ?hi . ?hi allen:start ?hs . OPTIONAL { ?hi allen:end ?he }
+    FILTER(?hs <= ?t && (!BOUND(?he) || ?he > ?t))
+  }
+}

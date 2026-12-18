@@ -1,0 +1,8 @@
+# CQ4 What sequence of places did a moving entity visit during move event e?
+PREFIX ev: <https://example.org/ind/events#> PREFIX it: <https://example.org/ind/itineraries#> PREFIX ex: <https://example.org/ind/example#>
+SELECT ?pos ?place WHERE {
+  VALUES ?e { ex:trip1 }
+  { ?e it:hasLeg ?l . ?l it:legIndex 1 ; ev:fromPlace ?place . BIND(0 AS ?pos) }
+  UNION
+  { ?e it:hasLeg ?l . ?l it:legIndex ?pos ; ev:toPlace ?place }
+} ORDER BY ?pos

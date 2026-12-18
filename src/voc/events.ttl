@@ -1,0 +1,200 @@
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ssn:  <http://www.w3.org/ns/ssn/> .
+@prefix s4syst: <https://saref.etsi.org/saref4syst/> .
+@prefix cap:  <http://purl.org/capability/ontology/> .
+@prefix onto: <https://ci.mines-stetienne.fr/kg/ontology#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix allen: <https://example.org/ind/allen#> .
+@prefix rcc:  <https://purl.org/region/rcc8/> .
+@prefix pl:   <https://example.org/ind/places#> .
+@prefix mont: <http://purl.org/machine/ontology/> .
+@prefix ev:   <https://example.org/ind/events#> .
+@prefix it:   <https://example.org/ind/itineraries#> .
+
+<https://example.org/ind/events> a owl:Ontology ;
+    rdfs:label "Events, actions and states ontology"@en ;
+    rdfs:comment "Events, actions, pick/release/move/production events, location and holding states, and their relation to time, places and agents."@en ;
+    dct:title "Events, actions and states ontology"@en ;
+    dct:created "2026-12-13"^^xsd:date ;
+    dct:creator "Killian and Rishi" ;
+    owl:versionInfo "1.0";
+    owl:imports <https://example.org/ind/allen>;
+    owl:imports <https://example.org/ind/places>;
+    owl:imports <http://purl.org/machine/ontology/>;
+    owl:imports <http://purl.org/capability/ontology/> .
+
+#
+# Classes: events
+#
+ev:Event a owl:Class ;
+    rdfs:label "event"@en ;
+    rdfs:comment "Something that occurs during a time interval, possibly at a place, and involves things. Disjoint from state."@en ;
+    owl:disjointWith ev:State .
+
+ev:Action a owl:Class ;
+    rdfs:label "action"@en ;
+    rdfs:comment "An event with an agent that usually changes the environment. An action may realise (be the dated use of) a function."@en ;
+    rdfs:subClassOf ev:Event .
+
+ev:MoveEvent a owl:Class ;
+    rdfs:label "move event"@en ;
+    rdfs:comment "An action by which an agent goes from a start place to a destination place."@en ;
+    rdfs:subClassOf ev:Action .
+
+ev:PickEvent a owl:Class ;
+    rdfs:label "pick event"@en ;
+    rdfs:comment "An action by which an agent takes an object. Pre-conditions: agent and object are at the same place, object is not held. Post-condition: agent holds the object."@en ;
+    rdfs:subClassOf ev:Action .
+
+ev:ReleaseEvent a owl:Class ;
+    rdfs:label "release event"@en ;
+    rdfs:comment "An action by which an agent lets go of an object it holds. Pre-condition: agent picked the object earlier and did not release it. Post-condition: the object is at the place of release and available."@en ;
+    rdfs:subClassOf ev:Action .
+
+ev:ProductionEvent a owl:Class ;
+    rdfs:label "production event"@en ;
+    rdfs:comment "An action performed by a production machine on a production line."@en ;
+    rdfs:subClassOf ev:Action .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ev:MoveEvent ev:PickEvent ev:ReleaseEvent ev:ProductionEvent ) .
+
+#
+# Classes: states
+#
+ev:State a owl:Class ;
+    rdfs:label "state"@en ;
+    rdfs:comment "A situation that holds during a time interval (as opposed to an event, which happens)."@en .
+
+ev:LocationState a owl:Class ;
+    rdfs:label "location state"@en ;
+    rdfs:comment "During its interval, an entity is located at a place. Entities in transit have no location state."@en ;
+    rdfs:subClassOf ev:State .
+
+ev:HoldingState a owl:Class ;
+    rdfs:label "holding state"@en ;
+    rdfs:comment "During its interval, a robot holds an object. An object in a holding state is not available for picking."@en ;
+    rdfs:subClassOf ev:State .
+
+ev:LocationState owl:disjointWith ev:HoldingState .
+
+#
+# Properties: time, place, participants
+#
+ev:hasTime a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has time"@en ;
+    rdfs:comment "The interval during which the event happens or the state holds."@en ;
+    rdfs:range time:ProperInterval ;
+    owl:inverseOf ev:isTimeOf .
+
+ev:isTimeOf a owl:ObjectProperty ;
+    rdfs:label "is time of"@en ;
+    rdfs:comment "Inverse of ev:hasTime."@en ;
+    rdfs:domain time:ProperInterval .
+
+ev:occursAt a owl:ObjectProperty ;
+    rdfs:label "occurs at"@en ;
+    rdfs:comment "The place where the event takes place."@en ;
+    rdfs:domain ev:Event ;
+    rdfs:range pl:Place .
+
+ev:involves a owl:ObjectProperty ;
+    rdfs:label "involves"@en ;
+    rdfs:comment "Something that takes part in the event: agent, object or tool."@en ;
+    rdfs:domain ev:Event .
+
+ev:agent a owl:ObjectProperty ;
+    rdfs:label "agent"@en ;
+    rdfs:comment "The machine that performs the action."@en ;
+    rdfs:domain ev:Action ;
+    rdfs:range mont:Machine ;
+    rdfs:subPropertyOf ev:involves .
+
+ev:object a owl:ObjectProperty ;
+    rdfs:label "object"@en ;
+    rdfs:comment "The artefact that is picked, released or moved."@en ;
+    rdfs:domain ev:Event ;
+    rdfs:range mont:Artefact ;
+    rdfs:subPropertyOf ev:involves .
+
+ev:realizes a owl:ObjectProperty ;
+    rdfs:label "realizes"@en ;
+    rdfs:comment "The action is the dated use of the function. The agent must have that function (constraint in constraints.ttl)."@en ;
+    rdfs:domain ev:Action ;
+    rdfs:range cap:Capability .
+
+ev:fromPlace a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "from place"@en ;
+    rdfs:comment "Start place of a move."@en ;
+    rdfs:domain ev:MoveEvent ;
+    rdfs:range pl:Place .
+
+ev:toPlace a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "to place"@en ;
+    rdfs:comment "Destination place of a move."@en ;
+    rdfs:domain ev:MoveEvent ;
+    rdfs:range pl:Place .
+
+#
+# Properties: temporal ordering of Events
+
+ev:precedes a owl:ObjectProperty ;
+    rdfs:label "precedes"@en ;
+    rdfs:comment "The first event or state ends before, or exactly when, the second starts. Derived from Allen relations before and meets between their intervals."@en .
+
+ev:precedes owl:propertyChainAxiom ( ev:hasTime time:intervalBefore ev:isTimeOf ) .
+ev:precedes owl:propertyChainAxiom ( ev:hasTime time:intervalMeets ev:isTimeOf ) .
+
+
+#
+# Properties: states
+#
+ev:locatedEntity a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "located entity"@en ;
+    rdfs:comment "The entity (robot, tool, product...) whose location is stated."@en ;
+    rdfs:domain ev:LocationState ;
+    rdfs:range mont:Artefact .
+
+ev:atPlace a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "at place"@en ;
+    rdfs:comment "The place where the entity is located during the state."@en ;
+    rdfs:domain ev:LocationState ;
+    rdfs:range pl:Place .
+
+ev:holder a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "holder"@en ;
+    rdfs:comment "The robot that holds the object."@en ;
+    rdfs:domain ev:HoldingState ;
+    rdfs:range mont:Machine .
+
+ev:heldThing a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "held thing"@en ;
+    rdfs:comment "The object being held."@en ;
+    rdfs:domain ev:HoldingState ;
+    rdfs:range mont:Artefact .
+
+ev:coLocatedWith a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "co-located with"@en ;
+    rdfs:comment "Two robots are or were at the same place (or at places whose interiors overlap) at the same time. Derived by rule R10."@en ;
+    rdfs:domain mont:Robot ;
+    rdfs:range mont:Robot .
+
+ev:carries a owl:ObjectProperty ;
+    rdfs:label "carries"@en ;
+    rdfs:comment "The move carries the object: the agent held it during the whole move, so the object arrives at the destination with the agent (post-condition of move; rule in rules.pie)."@en ;
+    rdfs:domain ev:MoveEvent ;
+    rdfs:range mont:Artefact ;
+    rdfs:subPropertyOf ev:involves .
+
+ev:makesAvailable a owl:ObjectProperty ;
+    rdfs:label "makes available"@en ;
+    rdfs:comment "The release makes the object available for picking at the place of the release (post-condition of release; rule in rules.pie)."@en ;
+    rdfs:domain ev:ReleaseEvent ;
+    rdfs:range mont:Artefact ;
+    rdfs:subPropertyOf ev:involves .
+

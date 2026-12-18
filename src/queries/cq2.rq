@@ -1,0 +1,11 @@
+# CQ2 Where was robot R at time t?
+PREFIX time: <http://www.w3.org/2006/time#> PREFIX allen: <https://example.org/ind/allen#> PREFIX ev: <https://example.org/ind/events#> PREFIX it: <https://example.org/ind/itineraries#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/ind/example#>
+SELECT ?robot ?place ?leg WHERE {
+  { VALUES (?robot ?t) { (ex:agv1 "2026-12-01T08:15:00Z"^^xsd:dateTime) (ex:agv2 "2026-12-01T08:20:00Z"^^xsd:dateTime) }
+    ?ls a ev:LocationState ; ev:locatedEntity ?robot ; ev:atPlace ?place ; ev:hasTime ?i .
+    ?i allen:start ?s . OPTIONAL { ?i allen:end ?e } FILTER(?s <= ?t && (!BOUND(?e) || ?e >= ?t)) }
+  UNION   # no location state: the robot is in transit on a leg
+  { VALUES (?robot ?t) { (ex:agv1 "2026-12-01T08:15:00Z"^^xsd:dateTime) (ex:agv2 "2026-12-01T08:20:00Z"^^xsd:dateTime) }
+    ?leg a it:Leg ; ev:agent ?robot ; ev:hasTime ?i . ?i allen:start ?s ; allen:end ?e . FILTER(?s < ?t && ?t < ?e) }
+}

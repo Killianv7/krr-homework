@@ -1,0 +1,10 @@
+# CQ6 What robots are or were located at the same place at the same time?
+PREFIX time: <http://www.w3.org/2006/time#> PREFIX allen: <https://example.org/ind/allen#> PREFIX pl: <https://example.org/ind/places#> PREFIX ev: <https://example.org/ind/events#>
+PREFIX mont: <http://purl.org/machine/ontology/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?r1 ?r2 ?place1 ?place2 ?from ?to WHERE {
+  ?r1 ev:coLocatedWith ?r2 . FILTER(STR(?r1) < STR(?r2))
+  ?s1 ev:locatedEntity ?r1 ; ev:atPlace ?place1 ; ev:hasTime ?i1 . ?s2 ev:locatedEntity ?r2 ; ev:atPlace ?place2 ; ev:hasTime ?i2 .
+  ?i1 allen:intersects ?i2 . ?place1 pl:interiorOverlaps? ?place2 .
+  ?i1 allen:start ?a1 ; allen:end ?b1 . ?i2 allen:start ?a2 ; allen:end ?b2 .
+  BIND(IF(?a1 > ?a2, ?a1, ?a2) AS ?from) BIND(IF(?b1 < ?b2, ?b1, ?b2) AS ?to)
+}

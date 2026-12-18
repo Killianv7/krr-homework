@@ -1,0 +1,66 @@
+@prefix ca: <http://complyadvantage.com/> .
+#
+# Prefixes
+#
+@prefix az: <https://w3id.org/people/az/> .
+@prefix cap: <http://purl.org/capability/ontology/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+#
+# Ontology definition and metadata
+#
+cap: a owl:Ontology;
+     rdfs:label "Capability ontology"@en;
+     rdfs:comment "An ontology for agent, tools, machines capabilities."@en;
+     dct:title "The capability ontology"@en;
+     dct:created "2026-13-13T17:42:42+01:00"^^xsd:dateTime;
+     dct:creator az:me .
+
+#
+# Classes
+#
+cap:Capability a rdfs:Class, owl:Class;
+               rdfs:label "capability"@en;
+               rdfs:comment "The facility or potential for an indicated use or deployment."@en .
+
+cap:HeatingCapability a rdfs:Class, owl:Class;
+                      rdfs:subClassOf cap:Capability;
+                      rdfs:label "heating capability"@en;
+                      rdfs:comment "Heating capabilities are capabilities to inject heat in a system or subsystem, by radiation, friction, convection, etc. This is a class because there are different heating capabilities (e.g., an oven heats differently from a gas stove, so they may have different instances of heating capability)."@en .
+
+#
+# Properties
+#
+
+cap:hasCapacity a rdf:Property, owl:ObjectProperty;
+                rdfs:range cap:Capability;
+                rdfs:label "has capacity"@en;
+                rdfs:comment "A relation between an entity such as an artefact, an agent, a tool, etc. and one of their capacity. For instance, a pair of scissors has the capability of cutting sheats of papers."@en .
+
+
+#
+# Functions of machines and tools: a function is a permanent capability; an action realizes it at a time
+#
+cap:PickCapability a owl:Class ;
+    rdfs:label "pick capability"@en ;
+    rdfs:comment "The ability to take hold of an object."@en ;
+    rdfs:subClassOf cap:Capability .
+
+cap:ReleaseCapability a owl:Class ;
+    rdfs:label "release capability"@en ;
+    rdfs:comment "The ability to let go of an object that is held."@en ;
+    rdfs:subClassOf cap:Capability .
+
+cap:MoveCapability a owl:Class ;
+    rdfs:label "move capability"@en ;
+    rdfs:comment "The ability to move from one place to another."@en ;
+    rdfs:subClassOf cap:Capability .
+
+cap:PickCapability owl:disjointWith cap:ReleaseCapability, cap:MoveCapability .
+cap:ReleaseCapability owl:disjointWith cap:MoveCapability .
+

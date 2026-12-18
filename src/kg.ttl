@@ -1,0 +1,599 @@
+@prefix allen: <https://example.org/ind/allen#> .
+@prefix cap: <http://purl.org/capability/ontology/> .
+@prefix ev: <https://example.org/ind/events#> .
+@prefix ex: <https://example.org/ind/example#> .
+@prefix it: <https://example.org/ind/itineraries#> .
+@prefix mont: <http://purl.org/machine/ontology/> .
+@prefix pl: <https://example.org/ind/places#> .
+@prefix rcc: <https://purl.org/region/rcc8/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ci.mines-stetienne.fr/kg/#productionLine> a mont:ProductionLine ;
+    rdfs:label "summer school production line" ;
+    mont:hasInputMachine <https://ci.mines-stetienne.fr/kg/itmfactory/vl10#this> ;
+    mont:hasOutputMachine <https://ci.mines-stetienne.fr/kg/itmfactory/xy10#this> .
+
+ex:ChargingBay a pl:Place ;
+    rdfs:label "charging bay" ;
+    pl:interiorOverlaps ex:Corridor ;
+    rcc:po ex:Corridor .
+
+ex:HandoverArea a pl:Passage ;
+    rdfs:label "handover area (same extent as the junction)" ;
+    rcc:eq ex:Junction .
+
+ex:PackagingStation a pl:Workstation ;
+    rdfs:label "packaging station" ;
+    rcc:ec ex:Corridor ;
+    rcc:ntpp ex:ItmFactory .
+
+ex:bake rdfs:comment "States below were derived by the post-condition rules (carry, release, pick) and are stated explicitly so that they can be queried." .
+
+ex:cable1 a mont:Connection ;
+    rdfs:label "VL10 to DX10 cable" ;
+    mont:fromPoint ex:vl10-out ;
+    mont:toPoint ex:dx10-in .
+
+ex:calibration a ev:Action ;
+    ev:agent <https://ci.mines-stetienne.fr/kg/itmfactory/bosch-apas#this> ;
+    ev:hasTime ex:i-calibration ;
+    ev:occursAt ex:FillingStation ;
+    ev:realizes ex:calibrationFn .
+
+ex:clip1 a mont:Connection ;
+    rdfs:label "APAS to DX10 service clip" ;
+    mont:fromPoint ex:apasPort ;
+    mont:toPoint ex:dx10-service .
+
+ex:conn3 a mont:Connection ;
+    rdfs:label "DX10 to XY10 transfer connection" ;
+    mont:fromPoint ex:dx10-portB ;
+    mont:toPoint ex:xy10-portA .
+
+ex:feederBot a mont:Robot ;
+    rdfs:label "feeder robot" ;
+    mont:hasConnectionPoint ex:feeder-port .
+
+ex:fillRun1 a ev:ProductionEvent ;
+    ev:agent <https://ci.mines-stetienne.fr/kg/itmfactory/dx10#this> ;
+    ev:hasTime ex:i-fillRun1 ;
+    ev:involves ex:crate1 ;
+    ev:occursAt ex:FillingStation ;
+    ev:realizes ex:fillingFn .
+
+ex:hold-agv1 a ev:HoldingState ;
+    ev:hasTime ex:i-hold-agv1 ;
+    ev:heldThing ex:gripper1 ;
+    ev:holder ex:agv1 .
+
+ex:hold-bosch-apas-crate1 a ev:HoldingState ;
+    ev:hasTime ex:i-hold-bosch-apas-crate1 ;
+    ev:heldThing ex:crate1 ;
+    ev:holder <https://ci.mines-stetienne.fr/kg/itmfactory/bosch-apas#this> .
+
+ex:hold-bosch-apas-gripper1 a ev:HoldingState ;
+    ev:hasTime ex:i-hold-bosch-apas-gripper1 ;
+    ev:heldThing ex:gripper1 ;
+    ev:holder <https://ci.mines-stetienne.fr/kg/itmfactory/bosch-apas#this> .
+
+ex:hose1 a mont:Connection ;
+    rdfs:label "feeder hose" ;
+    mont:fromPoint ex:pnp-port ;
+    mont:toPoint ex:feeder-port .
+
+ex:idle-dx10 a ev:State ;
+    rdfs:label "DX10 idle" ;
+    ev:hasTime ex:i-idle-dx10 .
+
+ex:inspection a ev:Event ;
+    ev:hasTime ex:i-inspection ;
+    ev:involves ex:agv1 ;
+    ev:occursAt ex:Corridor .
+
+ex:ls-agv1-C a ev:LocationState ;
+    ev:atPlace ex:Corridor ;
+    ev:hasTime ex:i-ls-agv1-C ;
+    ev:locatedEntity ex:agv1 .
+
+ex:ls-agv1-F a ev:LocationState ;
+    ev:atPlace ex:FillingStation ;
+    ev:hasTime ex:i-ls-agv1-F ;
+    ev:locatedEntity ex:agv1 .
+
+ex:ls-agv1-S a ev:LocationState ;
+    ev:atPlace ex:StorageZone ;
+    ev:hasTime ex:i-ls-agv1-S ;
+    ev:locatedEntity ex:agv1 .
+
+ex:ls-agv2-C a ev:LocationState ;
+    ev:atPlace ex:Corridor ;
+    ev:hasTime ex:i-ls-agv2-C ;
+    ev:locatedEntity ex:agv2 .
+
+ex:ls-agv2-P a ev:LocationState ;
+    ev:atPlace ex:PottingStation ;
+    ev:hasTime ex:i-ls-agv2-P ;
+    ev:locatedEntity ex:agv2 .
+
+ex:ls-agv2-S a ev:LocationState ;
+    ev:atPlace ex:StorageZone ;
+    ev:hasTime ex:i-ls-agv2-S ;
+    ev:locatedEntity ex:agv2 .
+
+ex:ls-apas-F a ev:LocationState ;
+    ev:atPlace ex:FillingStation ;
+    ev:hasTime ex:i-ls-apas-F ;
+    ev:locatedEntity <https://ci.mines-stetienne.fr/kg/itmfactory/bosch-apas#this> .
+
+ex:ls-cart-P a ev:LocationState ;
+    ev:atPlace ex:PottingStation ;
+    ev:hasTime ex:i-ls-cart-P ;
+    ev:locatedEntity ex:cart1 .
+
+ex:ls-cart-S a ev:LocationState ;
+    ev:atPlace ex:StorageZone ;
+    ev:hasTime ex:i-ls-cart-S ;
+    ev:locatedEntity ex:cart1 .
+
+ex:ls-crate-F a ev:LocationState ;
+    ev:atPlace ex:FillingStation ;
+    ev:hasTime ex:i-ls-crate-F ;
+    ev:locatedEntity ex:crate1 .
+
+ex:ls-gripper-S a ev:LocationState ;
+    ev:atPlace ex:StorageZone ;
+    ev:hasTime ex:i-ls-gripper-S ;
+    ev:locatedEntity ex:gripper1 .
+
+ex:ls-gripper1-Corridor-carried a ev:LocationState ;
+    ev:atPlace ex:Corridor ;
+    ev:hasTime ex:i-ls-gripper1-Corridor-carried ;
+    ev:locatedEntity ex:gripper1 .
+
+ex:ls-gripper1-FillingStation-carried a ev:LocationState ;
+    ev:atPlace ex:FillingStation ;
+    ev:hasTime ex:i-ls-gripper1-FillingStation-carried ;
+    ev:locatedEntity ex:gripper1 .
+
+ex:ls-gripper1-FillingStation-released a ev:LocationState ;
+    ev:atPlace ex:FillingStation ;
+    ev:hasTime ex:i-ls-gripper1-FillingStation-released ;
+    ev:locatedEntity ex:gripper1 .
+
+ex:ls-screw-S a ev:LocationState ;
+    ev:atPlace ex:StorageZone ;
+    ev:hasTime ex:i-ls-screw-S ;
+    ev:locatedEntity ex:screwdriver1 .
+
+ex:moveCart a ev:MoveEvent ;
+    ev:agent ex:cart1 ;
+    ev:fromPlace ex:StorageZone ;
+    ev:hasTime ex:i-moveCart ;
+    ev:realizes ex:cart1-move ;
+    ev:toPlace ex:PottingStation .
+
+ex:pick2 a ev:PickEvent ;
+    ev:agent <https://ci.mines-stetienne.fr/kg/itmfactory/bosch-apas#this> ;
+    ev:hasTime ex:i-pick2 ;
+    ev:object ex:gripper1 ;
+    ev:occursAt ex:FillingStation ;
+    ev:realizes ex:apas-pick .
+
+ex:pick3 a ev:PickEvent ;
+    ev:agent <https://ci.mines-stetienne.fr/kg/itmfactory/bosch-apas#this> ;
+    ev:hasTime ex:i-pick3 ;
+    ev:object ex:crate1 ;
+    ev:occursAt ex:FillingStation ;
+    ev:realizes ex:apas-pick .
+
+ex:pickAndPlace1 a mont:Machine ;
+    rdfs:label "pick-and-place unit" ;
+    mont:hasConnectionPoint ex:pnp-port .
+
+ex:safetyPerimeter a rcc:Region ;
+    rdfs:label "safety perimeter around the line" .
+
+<https://ci.mines-stetienne.fr/kg/itmfactory/dx10#this> a mont:Machine ;
+    rdfs:label "DX10 filling machine" ;
+    cap:hasCapacity ex:fillingFn ;
+    mont:hasConnectionPoint ex:dx10-portB,
+        ex:dx10-service ;
+    mont:hasDirectDownstream <https://ci.mines-stetienne.fr/kg/itmfactory/xy10#this> ;
+    mont:hasInputArea ex:dx10-in ;
+    mont:hasOutputArea ex:dx10-out .
+
+<https://ci.mines-stetienne.fr/kg/itmfactory/vl10#this> a mont:StaticMachine ;
+    rdfs:label "VL10 storage rack" ;
+    cap:hasCapacity ex:genericProduction ;
+    mont:hasOutputArea ex:vl10-out .
+
+ex:DeliveryDock a pl:LogisticsPlatform ;
+    rdfs:label "delivery dock" .
+
+ex:EspaceFauriel a pl:Place ;
+    rdfs:label "Espace Fauriel" ;
+    rcc:ec ex:DeliveryDock ;
+    rcc:tppi ex:ItmFactory .
+
+ex:agv2-pick a cap:PickCapability ;
+    rdfs:label "AGV2 gripping" .
+
+ex:agv2-release a cap:ReleaseCapability ;
+    rdfs:label "AGV2 releasing" .
+
+ex:apas-release a cap:ReleaseCapability ;
+    rdfs:label "APAS releasing" .
+
+ex:dB a time:ProperInterval ;
+    allen:end "2026-12-01T06:01:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T06:00:00+00:00"^^xsd:dateTime .
+
+ex:dx10-out a mont:OutputArea ;
+    rdfs:label "DX10 output area" .
+
+ex:genericProduction a cap:Capability ;
+    rdfs:label "generic production step" .
+
+ex:i-calibration a time:ProperInterval ;
+    allen:end "2026-12-01T07:45:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T07:30:00+00:00"^^xsd:dateTime .
+
+ex:i-fillRun1 a time:ProperInterval ;
+    allen:end "2026-12-01T08:45:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:25:00+00:00"^^xsd:dateTime .
+
+ex:i-hold-bosch-apas-crate1 a time:ProperInterval ;
+    allen:start "2026-12-01T08:51:00+00:00"^^xsd:dateTime .
+
+ex:i-hold-bosch-apas-gripper1 a time:ProperInterval ;
+    allen:start "2026-12-01T08:36:00+00:00"^^xsd:dateTime .
+
+ex:i-idle-dx10 a time:ProperInterval ;
+    allen:end "2026-12-01T08:25:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T06:00:00+00:00"^^xsd:dateTime .
+
+ex:i-inspection a time:ProperInterval ;
+    allen:end "2026-12-01T08:17:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:15:00+00:00"^^xsd:dateTime .
+
+ex:i-leg1 a time:ProperInterval ;
+    allen:end "2026-12-01T08:14:00+00:00"^^xsd:dateTime ;
+    allen:inside ex:i-hold-agv1 ;
+    allen:start "2026-12-01T08:10:00+00:00"^^xsd:dateTime .
+
+ex:i-leg2 a time:ProperInterval ;
+    allen:end "2026-12-01T08:20:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:16:00+00:00"^^xsd:dateTime .
+
+ex:i-leg3 a time:ProperInterval ;
+    allen:end "2026-12-01T08:16:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:12:00+00:00"^^xsd:dateTime .
+
+ex:i-leg4 a time:ProperInterval ;
+    allen:end "2026-12-01T08:26:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:18:00+00:00"^^xsd:dateTime .
+
+ex:i-ls-agv1-C a time:ProperInterval ;
+    allen:end "2026-12-01T08:16:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:14:00+00:00"^^xsd:dateTime .
+
+ex:i-ls-agv1-F a time:ProperInterval ;
+    allen:end "2026-12-01T08:40:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:20:00+00:00"^^xsd:dateTime .
+
+ex:i-ls-agv1-S a time:ProperInterval ;
+    allen:end "2026-12-01T08:10:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:00:00+00:00"^^xsd:dateTime .
+
+ex:i-ls-agv2-C a time:ProperInterval ;
+    allen:end "2026-12-01T08:12:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T07:50:00+00:00"^^xsd:dateTime .
+
+ex:i-ls-agv2-P a time:ProperInterval ;
+    allen:end "2026-12-01T18:00:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:26:00+00:00"^^xsd:dateTime .
+
+ex:i-ls-agv2-S a time:ProperInterval ;
+    allen:end "2026-12-01T08:18:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:16:00+00:00"^^xsd:dateTime .
+
+ex:i-ls-apas-F a time:ProperInterval ;
+    allen:end "2026-12-01T18:00:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T06:00:00+00:00"^^xsd:dateTime .
+
+ex:i-ls-cart-P a time:ProperInterval ;
+    allen:end "2026-12-01T18:00:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:44:00+00:00"^^xsd:dateTime .
+
+ex:i-ls-cart-S a time:ProperInterval ;
+    allen:end "2026-12-01T08:40:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T07:00:00+00:00"^^xsd:dateTime .
+
+ex:i-ls-crate-F a time:ProperInterval ;
+    allen:end "2026-12-01T18:00:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T07:00:00+00:00"^^xsd:dateTime .
+
+ex:i-ls-gripper-S a time:ProperInterval ;
+    allen:end "2026-12-01T08:10:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T07:00:00+00:00"^^xsd:dateTime .
+
+ex:i-ls-gripper1-Corridor-carried a time:ProperInterval ;
+    allen:end "2026-12-01T08:16:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:14:00+00:00"^^xsd:dateTime .
+
+ex:i-ls-gripper1-FillingStation-carried a time:ProperInterval ;
+    allen:end "2026-12-01T08:31:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:20:00+00:00"^^xsd:dateTime .
+
+ex:i-ls-gripper1-FillingStation-released a time:ProperInterval ;
+    allen:end "2026-12-01T08:35:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:31:00+00:00"^^xsd:dateTime .
+
+ex:i-ls-screw-S a time:ProperInterval ;
+    allen:end "2026-12-01T18:00:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T07:00:00+00:00"^^xsd:dateTime .
+
+ex:i-moveCart a time:ProperInterval ;
+    allen:end "2026-12-01T08:44:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:40:00+00:00"^^xsd:dateTime .
+
+ex:i-pick1 a time:ProperInterval ;
+    allen:end "2026-12-01T08:06:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:05:00+00:00"^^xsd:dateTime ;
+    ev:isTimeOf ex:pick1 .
+
+ex:i-pick2 a time:ProperInterval ;
+    allen:end "2026-12-01T08:36:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:35:00+00:00"^^xsd:dateTime .
+
+ex:i-pick3 a time:ProperInterval ;
+    allen:end "2026-12-01T08:51:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:50:00+00:00"^^xsd:dateTime .
+
+ex:i-release1 a time:ProperInterval ;
+    allen:end "2026-12-01T08:31:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:30:00+00:00"^^xsd:dateTime .
+
+ex:i-trip1 a time:ProperInterval ;
+    allen:end "2026-12-01T08:20:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:10:00+00:00"^^xsd:dateTime .
+
+ex:i-trip2 a time:ProperInterval ;
+    allen:end "2026-12-01T08:26:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:12:00+00:00"^^xsd:dateTime .
+
+ex:leg1 a it:Leg ;
+    ev:agent ex:agv1 ;
+    ev:carries ex:gripper1 ;
+    ev:fromPlace ex:StorageZone ;
+    ev:hasTime ex:i-leg1 ;
+    ev:realizes ex:agv1-move ;
+    ev:toPlace ex:Corridor ;
+    it:crosses ex:leg3 ;
+    it:legIndex 1 ;
+    it:partOfItinerary ex:trip1 ;
+    it:usesPlace ex:StorageZone .
+
+ex:leg2 a it:Leg ;
+    ev:agent ex:agv1 ;
+    ev:fromPlace ex:Corridor ;
+    ev:hasTime ex:i-leg2 ;
+    ev:realizes ex:agv1-move ;
+    ev:toPlace ex:FillingStation ;
+    it:legIndex 2 ;
+    it:overlapsWith ex:leg4 ;
+    it:partOfItinerary ex:trip1 ;
+    it:via ex:Junction .
+
+ex:packagingFn a cap:Capability ;
+    rdfs:label "packaging" .
+
+ex:pick1 a ev:PickEvent ;
+    ev:agent ex:agv1 ;
+    ev:hasTime ex:i-pick1 ;
+    ev:object ex:gripper1 ;
+    ev:occursAt ex:StorageZone ;
+    ev:precedes ex:release1 ;
+    ev:realizes ex:agv1-pick .
+
+ex:release1 a ev:ReleaseEvent ;
+    ev:agent ex:agv1 ;
+    ev:hasTime ex:i-release1 ;
+    ev:makesAvailable ex:gripper1 ;
+    ev:object ex:gripper1 ;
+    ev:occursAt ex:FillingStation ;
+    ev:realizes ex:agv1-release .
+
+ex:screwdriver1 a mont:Tool ;
+    rdfs:label "screwdriver 1" .
+
+ex:sealerHeating a cap:HeatingCapability ;
+    rdfs:label "heat sealing" .
+
+ex:xy10-in a mont:InputArea ;
+    rdfs:label "XY10 input area" .
+
+<https://ci.mines-stetienne.fr/kg/itmfactory/xy10#this> a mont:StaticMachine ;
+    rdfs:label "XY10 packaging machine" ;
+    cap:hasCapacity ex:packagingFn,
+        ex:sealerHeating ;
+    mont:hasConnectionPoint ex:xy10-portA ;
+    mont:hasInputArea ex:xy10-in .
+
+ex:Junction a pl:Passage ;
+    rdfs:label "junction" ;
+    pl:sharesSpace ex:Corridor ;
+    pl:subPartOf ex:Corridor ;
+    rcc:ntpp ex:Corridor .
+
+ex:agv1-pick a cap:PickCapability ;
+    rdfs:label "AGV1 gripping" .
+
+ex:agv1-release a cap:ReleaseCapability ;
+    rdfs:label "AGV1 releasing" .
+
+ex:apasPort a mont:ConnectionPoint ;
+    rdfs:label "APAS tool port" .
+
+ex:calibrationFn a cap:Capability ;
+    rdfs:label "calibration" .
+
+ex:cart1-move a cap:MoveCapability ;
+    rdfs:label "cart pushing" .
+
+ex:dx10-in a mont:InputArea ;
+    rdfs:label "DX10 input area" .
+
+ex:dx10-portB a mont:ConnectionPoint ;
+    rdfs:label "DX10 side port" .
+
+ex:dx10-service a mont:ConnectionPoint ;
+    rdfs:label "DX10 service port" .
+
+ex:feeder-port a mont:ConnectionPoint ;
+    rdfs:label "feeder port" .
+
+ex:fillingFn a cap:Capability ;
+    rdfs:label "filling" .
+
+ex:i-hold-agv1 a time:ProperInterval ;
+    allen:end "2026-12-01T08:31:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T08:06:00+00:00"^^xsd:dateTime .
+
+ex:leg3 a it:Leg ;
+    ev:agent ex:agv2 ;
+    ev:fromPlace ex:Corridor ;
+    ev:hasTime ex:i-leg3 ;
+    ev:realizes ex:agv2-move ;
+    ev:toPlace ex:StorageZone ;
+    it:legIndex 1 ;
+    it:partOfItinerary ex:trip2 .
+
+ex:leg4 a it:Leg ;
+    ev:agent ex:agv2 ;
+    ev:fromPlace ex:StorageZone ;
+    ev:hasTime ex:i-leg4 ;
+    ev:realizes ex:agv2-move ;
+    ev:toPlace ex:PottingStation ;
+    it:legIndex 2 ;
+    it:partOfItinerary ex:trip2 ;
+    it:via ex:Corridor .
+
+ex:pnp-port a mont:ConnectionPoint ;
+    rdfs:label "pick-and-place port" .
+
+ex:trip1 a it:Itinerary ;
+    ev:agent ex:agv1 ;
+    ev:hasTime ex:i-trip1 ;
+    it:hasLeg ex:leg1,
+        ex:leg2 .
+
+ex:trip2 a it:Itinerary ;
+    ev:agent ex:agv2 ;
+    ev:hasTime ex:i-trip2 ;
+    it:hasLeg ex:leg3,
+        ex:leg4 .
+
+ex:vl10-out a mont:OutputArea ;
+    rdfs:label "VL10 output area" .
+
+ex:xy10-portA a mont:ConnectionPoint ;
+    rdfs:label "XY10 side port" .
+
+ex:agv1-move a cap:MoveCapability ;
+    rdfs:label "AGV1 driving" .
+
+ex:agv2-move a cap:MoveCapability ;
+    rdfs:label "AGV2 driving" .
+
+ex:apas-pick a cap:PickCapability ;
+    rdfs:label "APAS gripping" .
+
+ex:cart1 a mont:MobileMachine ;
+    rdfs:label "manual transport cart" ;
+    cap:hasCapacity ex:cart1-move .
+
+ex:dA a time:ProperInterval ;
+    time:intervalBefore ex:dE ;
+    time:intervalEquals ex:dB ;
+    time:intervalMeets ex:dD ;
+    time:intervalStarts ex:dC ;
+    allen:end "2026-12-01T06:01:00+00:00"^^xsd:dateTime ;
+    allen:intersects ex:dC ;
+    allen:start "2026-12-01T06:00:00+00:00"^^xsd:dateTime .
+
+ex:dD a time:ProperInterval ;
+    time:intervalContains ex:dE ;
+    time:intervalMetBy ex:dA ;
+    time:intervalOverlappedBy ex:dC ;
+    allen:end "2026-12-01T06:04:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T06:01:00+00:00"^^xsd:dateTime .
+
+ex:dE a time:ProperInterval ;
+    time:intervalAfter ex:dA ;
+    time:intervalDuring ex:dD ;
+    time:intervalFinishes ex:dC ;
+    allen:end "2026-12-01T06:03:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T06:02:00+00:00"^^xsd:dateTime .
+
+ex:crate1 a mont:Artefact ;
+    rdfs:label "crate 1" .
+
+ex:dC a time:ProperInterval ;
+    time:intervalFinishedBy ex:dE ;
+    time:intervalOverlaps ex:dD ;
+    time:intervalStartedBy ex:dA ;
+    allen:end "2026-12-01T06:03:00+00:00"^^xsd:dateTime ;
+    allen:start "2026-12-01T06:00:00+00:00"^^xsd:dateTime .
+
+ex:PottingStation a pl:Workstation ;
+    rdfs:label "potting station" ;
+    rcc:ec ex:Corridor ;
+    rcc:ntpp ex:ItmFactory .
+
+ex:agv2 a mont:MobileRobot ;
+    rdfs:label "AGV 2" ;
+    cap:hasCapacity ex:agv2-move,
+        ex:agv2-pick,
+        ex:agv2-release .
+
+<https://ci.mines-stetienne.fr/kg/itmfactory/bosch-apas#this> a mont:RoboticArm ;
+    rdfs:label "Bosch APAS robotic arm" ;
+    cap:hasCapacity ex:apas-pick,
+        ex:apas-release,
+        ex:calibrationFn ;
+    mont:hasConnectionPoint ex:apasPort .
+
+ex:ItmFactory a pl:Place ;
+    rdfs:label "IT'm Factory" ;
+    rcc:ntppi ex:FillingStation ;
+    rcc:tpp ex:EspaceFauriel .
+
+ex:agv1 a mont:MobileRobot ;
+    rdfs:label "AGV 1" ;
+    cap:hasCapacity ex:agv1-move,
+        ex:agv1-pick,
+        ex:agv1-release ;
+    ev:coLocatedWith <https://ci.mines-stetienne.fr/kg/itmfactory/bosch-apas#this> .
+
+ex:StorageZone a pl:Warehouse ;
+    rdfs:label "storage zone" ;
+    rcc:ec ex:Corridor ;
+    rcc:ntpp ex:ItmFactory .
+
+ex:gripper1 a mont:Tool ;
+    rdfs:label "gripper 1" .
+
+ex:FillingStation a pl:Workstation ;
+    rdfs:label "filling station" ;
+    rcc:dc ex:PottingStation ;
+    rcc:ec ex:Corridor ;
+    rcc:ntpp ex:ItmFactory .
+
+ex:Corridor a pl:Passage ;
+    rdfs:label "corridor" ;
+    pl:subPartOf ex:ItmFactory ;
+    rcc:ntpp ex:ItmFactory .
+
